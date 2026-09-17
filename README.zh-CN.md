@@ -10,6 +10,11 @@ Codex companion Skill。
 可观察的验证方式和重要边界条件——但不会复制整段对话，也不要求 Brainstorming 必须继续进入
 spec 或 implementation plan。
 
+**BIC 以外挂形式协作，保留 Superpowers / Brainstorming 的原生流程。**
+
+它不接管探索、设计、审批或适用时的 spec 生成，也不新增流程阶段或审批门槛。
+它为后续设计与执行提供已对齐的意图和理由，帮助减少信息遗漏与任务偏移。
+
 BIC 是由社区维护的独立 companion。它不内置、不 fork、也不修改 Superpowers，并非
 Superpowers 官方组件。
 

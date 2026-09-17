@@ -10,6 +10,13 @@ discussion—approved decisions, rejected directions, rationale, observable
 proof, and important edge cases—without copying the whole conversation or
 requiring the discussion to continue into a spec or implementation plan.
 
+**BIC works alongside the native Superpowers / Brainstorming workflow as an add-on companion.**
+
+It does not take over exploration, design, approvals, or spec generation when applicable,
+or introduce extra workflow stages or approval gates. It supplies agreed intent and
+rationale as reference for subsequent design and execution, helping reduce omissions
+and task drift.
+
 BIC is community-maintained. It does not bundle, fork, or modify Superpowers,
 and it is not an official Superpowers component.
 

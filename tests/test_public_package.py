@@ -193,12 +193,56 @@ class PublicPackageContractTestCase(unittest.TestCase):
                     text,
                 )
 
-    def test_workflow_diagrams_return_to_exploration_after_an_update(self):
+    def test_workflow_diagrams_keep_bic_beside_native_flow(self):
+        def by_label(pattern, labelled_values):
+            matches = [value for label, value in labelled_values
+                       if re.search(pattern, label)]
+            self.assertEqual(len(matches), 1, f"Expected one role matching {pattern}")
+            return matches[0]
+
+        def node(pattern, block):
+            declarations = re.findall(r'^\s*(\w+)\["([^"\n]+)"\]\s*$', block, re.M)
+            return by_label(pattern, [(label, name) for name, label in declarations])
+
         for relative_path in ("README.md", "README.zh-CN.md"):
             with self.subTest(path=relative_path):
                 text = (REPOSITORY_ROOT / relative_path).read_text(encoding="utf-8")
-                self.assertIn('L --> E0', text)
-                self.assertNotIn('L --> D', text)
+                workflow = re.search(r'```mermaid\n(.*?)\n```', text, re.S)
+                self.assertIsNotNone(workflow, "Missing workflow diagram")
+                diagram = workflow.group(1)
+                # Read only the block, node and arrow forms used by these diagrams.
+                blocks = re.findall(
+                    r'^\s*subgraph \w+\["([^"\n]+)"\]\n(.*?)^\s*end\s*$',
+                    diagram, re.M | re.S,
+                )
+                native = by_label(r'Native workflow|原生流程', blocks)
+                bic = by_label(r'\bBIC\b', blocks)
+                exploration = node(r'Superpowers Brainstorming', native)
+                spec = node(r'Same native SPEC|同一份原生 SPEC', native)
+                execution = node(r'Planning and execution|计划与执行', native)
+                no_spec = node(r'without adding a SPEC|不额外生成 SPEC', native)
+                record = node(r'current\.md.*history\.md', bic)
+                edges = re.findall(
+                    r'^\s*(\w+)\s+(-->|-\.->)(?:\|"([^"\n]+)"\|)?\s+(\w+)\s*$',
+                    diagram, re.M,
+                )
+                # Native progression stays within its own layer, including the
+                # no-SPEC branch. BIC supplies input and receives updates through
+                # labelled dashed links, with no activation gate in either path.
+                expected = {
+                    (exploration, '-->', spec): r'When a SPEC is needed|需要 SPEC 时',
+                    (spec, '-->', execution): r'.*',
+                    (exploration, '-->', no_spec): r'No SPEC needed|无需 SPEC',
+                    (record, '-.->', exploration): r'Consider|考虑',
+                    (record, '-.->', spec): r'Consider|考虑',
+                    (exploration, '-.->', record):
+                        r'(Material intent changes|实质意图变化).*'
+                        r'(updates|更新) current/history',
+                }
+                self.assertEqual({(source, arrow, target) for source, arrow, _, target
+                                  in edges}, set(expected))
+                for source, arrow, label, target in edges:
+                    self.assertRegex(label, expected[source, arrow, target])
 
     def test_partial_activation_requires_evidence_and_recovery_is_forward_only(self):
         skill = (

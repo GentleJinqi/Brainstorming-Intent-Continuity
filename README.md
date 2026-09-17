@@ -206,33 +206,40 @@ prompt-text matching, or implicit hooks.
 
 ## How the workflow behaves
 
-It is not a separate service or an automatic semantic-event detector.
+Native Brainstorming owns exploration and design. When a spec is needed, BIC
+informs that same native spec; planning and execution follow their existing
+requirements and authority. Paths that need no spec do not acquire one from BIC.
+BIC supplies continuity alongside this work. It is not a separate service or an
+automatic semantic-event detector.
 
 ```mermaid
 flowchart TD
-    A["Start a root Superpowers Brainstorming task"] --> B["Invoke both Skills once"]
-    B --> C{"Both structured Skills loaded?"}
-    C -->|"No"| C0["BIC not armed: pause dependent work"]
-    C0 --> C2["Continue independent authorized work"]
-    C0 --> C1["Invoke the missing Skill next turn"]
-    C1 --> C
-    C -->|"Yes"| D["BIC armed: no BIC record write"]
-    D --> E0["Explore alternatives in chat"]
-    E0 --> E{"Load-bearing semantic change?"}
-    E -->|"No"| E0
-    E -->|"Yes"| F{"Meaning and authority clear?"}
-    F -->|"No"| G["Ask once and resolve the ambiguity"]
-    F -->|"Yes"| H["Root controller drafts the semantic delta"]
-    G --> H
-    H --> I["bic.py validates and applies a revision"]
-    I --> J["current.md: operative meaning"]
-    I --> K["history.md: rejected or superseded meaning"]
-    J --> L["Continue Brainstorming"]
-    K --> L
-    L --> E0
-    I --> M["Optional downstream handoff"]
-    M --> N["Exact record ID, revision, and file paths"]
+    subgraph Native["Native workflow"]
+        A["Superpowers Brainstorming<br/>Explore and design"]
+        B["Same native SPEC<br/>Design and review"]
+        C["Planning and execution<br/>as applicable and authorized"]
+        D["Continue or deliver<br/>without adding a SPEC"]
+        A -->|"When a SPEC is needed"| B
+        B --> C
+        A -->|"No SPEC needed"| D
+    end
+
+    subgraph BIC["BIC · continuity reference"]
+        R["current.md · effective intent<br/>history.md · reasons and revisions,<br/>including rejected directions<br/>Agreed saved input<br/>(when applicable)"]
+    end
+
+    R -.->|"Consider relevant<br/>intent and reasons"| A
+    R -.->|"Consider agreed input<br/>in the same design"| B
+    A -.->|"Material intent changes:<br/>root updates current/history"| R
 ```
+
+Solid arrows show native progression. Dashed arrows show reference or record
+updates, not stages or approval gates. The root must actually consider agreed,
+applicable BIC intent and rationale in native exploration and design, and express
+relevant requirements in the same spec when one is needed. This does not require
+rereading the full history or writing a revision at every step. Authorized intent
+changes update current/history before dependent work. BIC's round-ending
+confirmation does not gate already authorized native work.
 
 Arming alone writes nothing. Ordinary exploration does not create a durable BIC
 record; authorized native drafts can still be written inside the project.

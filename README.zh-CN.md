@@ -177,33 +177,36 @@ Task history 与 BIC 默认值之上的 handoff ownership；BIC 不得覆盖该�
 
 ## 整体工作方式
 
-它不是独立服务，也不是自动 semantic-event detector。
+原生 Brainstorming 负责探索与设计。需要 spec 时，BIC 为同一份原生 spec 提供输入；
+计划与执行遵循原有要求和权限。本来不需要 spec 的路径，不会因 BIC 而增加 spec。
+BIC 在这些工作旁提供连续性支持。它不是独立服务，也不是自动 semantic-event detector。
 
 ```mermaid
 flowchart TD
-    A["开始根 Superpowers Brainstorming 任务"] --> B["显式调用两个 Skill 一次"]
-    B --> C{"两个结构化 Skill 都已加载？"}
-    C -->|"否"| C0["BIC 未 armed：暂停依赖激活的工作"]
-    C0 --> C2["继续独立的已授权工作"]
-    C0 --> C1["下一 turn 补调用缺失的 Skill"]
-    C1 --> C
-    C -->|"是"| D["BIC 已 armed：尚不写入 BIC 记录"]
-    D --> E0["在对话中探索替代方案"]
-    E0 --> E{"是否发生了承重的语义变化？"}
-    E -->|"否"| E0
-    E -->|"是"| F{"含义和授权是否清楚？"}
-    F -->|"否"| G["询问一次并解决歧义"]
-    F -->|"是"| H["根 controller 起草语义 delta"]
-    G --> H
-    H --> I["bic.py 验证并应用新 revision"]
-    I --> J["current.md：当前有效含义"]
-    I --> K["history.md：已拒绝或已替代含义"]
-    J --> L["继续 Brainstorming"]
-    K --> L
-    L --> E0
-    I --> M["可选的下游 handoff"]
-    M --> N["传递精确 record ID、revision 和文件路径"]
+    subgraph Native["原生流程"]
+        A["Superpowers Brainstorming<br/>探索与设计"]
+        B["同一份原生 SPEC<br/>设计与审阅"]
+        C["计划与执行<br/>适用且已获授权时"]
+        D["继续工作或交付<br/>不额外生成 SPEC"]
+        A -->|"需要 SPEC 时"| B
+        B --> C
+        A -->|"无需 SPEC"| D
+    end
+
+    subgraph BIC["BIC · 连续性参考"]
+        R["current.md · 当前有效意图<br/>history.md · 理由与修订历史<br/>包括已拒绝方向<br/>约定的已保存输入<br/>（适用时）"]
+    end
+
+    R -.->|"考虑相关<br/>意图与理由"| A
+    R -.->|"在同一次设计中<br/>考虑约定输入"| B
+    A -.->|"实质意图变化：<br/>root 更新 current/history"| R
 ```
+
+实线表示原生流程的承接，虚线表示参考或记录更新关系，不代表阶段或审批门槛。
+root 必须在原生探索和设计中实际考虑已约定、适用的 BIC 意图与理由；需要 spec 时，
+将相关要求写入同一份 spec。这不要求每一步重读完整历史或写入 revision。获授权的意图
+变化应在依赖该变化的工作之前更新到 current/history。BIC 的整轮结束确认不阻断已获
+授权的原生工作。
 
 仅仅 armed 不会写入任何项目文件。普通探索不创建持久 BIC 记录；已获授权的原生草稿仍可
 写在当前项目内。

@@ -20,6 +20,11 @@ and task drift.
 BIC is community-maintained. It does not bundle, fork, or modify Superpowers,
 and it is not an official Superpowers component.
 
+BIC is optional. For short tasks, or when native project materials already
+preserve the needed intent and reasons, you can proceed without enabling it.
+Existing BIC records can still be read as references without starting a new
+record-writing session.
+
 ## Why this exists
 
 Brainstorming is deliberately exploratory. A useful design may emerge through
@@ -207,17 +212,24 @@ Once per continuous root discussion is enough. Repeating the pair within that
 discussion resumes the same armed candidate or exact record; it must not create
 a duplicate intent record.
 
-Invoking Superpowers Brainstorming without BIC is intentional no-continuity
-mode. BIC is not activated by quoted Skill names, pasted documentation,
-prompt-text matching, or implicit hooks.
+Invoking Superpowers Brainstorming without BIC does not start BIC record
+keeping; native specs, plans, and ledgers remain available. BIC is not activated
+by quoted Skill names, pasted documentation, prompt-text matching, or implicit
+hooks.
 
 ## How the workflow behaves
 
-Native Brainstorming owns exploration and design. When a spec is needed, BIC
-informs that same native spec; planning and execution follow their existing
-requirements and authority. Paths that need no spec do not acquire one from BIC.
-BIC supplies continuity alongside this work. It is not a separate service or an
-automatic semantic-event detector.
+In [Superpowers 6.4.1](https://github.com/obra/superpowers/blob/v6.4.1/skills/brainstorming/SKILL.md),
+native Brainstorming establishes Shared Understanding of the intended outcome,
+constraints, and success criteria. BIC reuses that understanding and supplies
+relevant agreed intent to the selected native path: the question, probe, and
+recommendation for a spike; the in-chat design for bounded work; or the written
+spec for architectural work. These three paths already existed in 6.3.0.
+
+Planning, Native/SDD execution ledgers, and stage approvals remain part of the
+native workflow under the applicable authority. BIC maintains an optional intent
+record alongside it. Paths that need no spec or plan do not acquire one from BIC.
+BIC is not a separate service or an automatic semantic-event detector.
 
 ```mermaid
 flowchart TD

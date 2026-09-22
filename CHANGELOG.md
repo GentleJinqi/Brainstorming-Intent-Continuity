@@ -5,6 +5,22 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### English
+
+- Align the bilingual README with Superpowers 6.4.1 responsibilities: reuse
+  native Shared Understanding and the existing spike, bounded, and architectural
+  paths; leave planning, execution ledgers, and stage approvals to the native
+  workflow. Clarify optional BIC use and read-only use of existing records.
+- Documentation alignment only. Behavioral mechanisms, Skill instructions,
+  writer, storage schema, and version metadata are unchanged.
+
+### 简体中文
+
+- 在双语 README 中对齐 Superpowers 6.4.1 的职责：复用原生 Shared Understanding
+  及既有 spike、bounded、architectural 路径，计划、执行账本和阶段批准仍归原生流程；
+  说明 BIC 可选启用，既存记录可以只读消费。
+- 本次仅为说明对齐；行为机制、Skill 指令、writer、存储 schema 和版本元数据均未改变。
+
 ## [0.2.2] - 2026-09-13
 
 ### English

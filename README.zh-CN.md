@@ -18,6 +18,9 @@ spec 或 implementation plan。
 BIC 是由社区维护的独立 companion。它不内置、不 fork、也不修改 Superpowers，并非
 Superpowers 官方组件。
 
+BIC 是可选的。短任务或原生项目材料已经足以保留所需意图与理由时，可以不启用 BIC。
+既存 BIC 记录仍可作为参考只读消费，无需启动新的记录写会话。
+
 ## 为什么需要它
 
 Brainstorming 本来就是探索性的。一项真正可靠的设计，往往是在反复表达、修改、拒绝替代
@@ -177,14 +180,19 @@ Task history 与 BIC 默认值之上的 handoff ownership；BIC 不得覆盖该�
 每段连续的根讨论调用一次即可。同一轮讨论中重复调用时，应继续使用已经 armed 的候选意图
 或现有 record，而不是创建重复记录。
 
-只调用 Superpowers Brainstorming，表示有意使用不启用连续性记录的模式。引用 Skill 名称、
-粘贴文档、普通 prompt 文本匹配或隐式 hook 都不会激活 BIC。
+只调用 Superpowers Brainstorming 不会启动 BIC 记录写会话；原生 spec、plan 和执行账本
+仍可使用。引用 Skill 名称、粘贴文档、普通 prompt 文本匹配或隐式 hook 都不会激活 BIC。
 
 ## 整体工作方式
 
-原生 Brainstorming 负责探索与设计。需要 spec 时，BIC 为同一份原生 spec 提供输入；
-计划与执行遵循原有要求和权限。本来不需要 spec 的路径，不会因 BIC 而增加 spec。
-BIC 在这些工作旁提供连续性支持。它不是独立服务，也不是自动 semantic-event detector。
+在 [Superpowers 6.4.1](https://github.com/obra/superpowers/blob/v6.4.1/skills/brainstorming/SKILL.md)
+中，原生 Brainstorming 通过 Shared Understanding 对齐目标、约束和成功条件。BIC 复用
+这份理解，向所选原生路径提供有关的已对齐意图：spike 的问题、探针与建议，bounded 的
+对话内设计，或 architectural 的书面 spec。这三条路径在 6.3.0 中已经存在。
+
+计划、Native/SDD 执行账本及阶段批准仍由原生流程依适用权威处理；BIC 在旁维护可选的
+意图记录。原本不需要 spec 或 plan 的路径不会因此增加。BIC 不是独立服务，也不是自动
+semantic-event detector。
 
 ```mermaid
 flowchart TD

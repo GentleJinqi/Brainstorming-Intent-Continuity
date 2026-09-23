@@ -149,13 +149,13 @@ class PublicPackageContractTestCase(unittest.TestCase):
             normalized_chinese,
         )
 
-    def test_v022_release_metadata_and_documentation_links(self):
+    def test_v023_release_metadata_and_documentation_links(self):
         manifest = json.loads(
             (PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text(
                 encoding="utf-8"
             )
         )
-        self.assertEqual(manifest["version"], "0.2.2")
+        self.assertEqual(manifest["version"], "0.2.3")
         marketplace = json.loads(
             (REPOSITORY_ROOT / ".agents" / "plugins" / "marketplace.json")
             .read_text(encoding="utf-8")
@@ -173,6 +173,8 @@ class PublicPackageContractTestCase(unittest.TestCase):
         )
 
         changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## [0.2.3] - 2026-09-23", changelog)
+        self.assertIn("compare/v0.2.2...v0.2.3", changelog)
         self.assertIn("## [0.2.2] - 2026-09-13", changelog)
         self.assertIn("## [0.2.1] - 2026-09-12 (unpublished preparation", changelog)
         self.assertIn("compare/v0.2.0...v0.2.2", changelog)
@@ -186,7 +188,8 @@ class PublicPackageContractTestCase(unittest.TestCase):
         for relative_path in ("README.md", "README.zh-CN.md"):
             with self.subTest(path=relative_path):
                 text = (REPOSITORY_ROOT / relative_path).read_text(encoding="utf-8")
-                self.assertIn("0.2.2", text)
+                self.assertIn("0.2.3", text)
+                self.assertIn("CHANGELOG.md#023---2026-09-23", text)
                 self.assertIn("[CHANGELOG.md](CHANGELOG.md)", text)
                 self.assertIn(
                     "https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/releases",

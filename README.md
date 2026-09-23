@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md)
 
+**Version 0.2.3** clarifies intent continuity with Superpowers 6.4.1.
+See the [release changes](CHANGELOG.md#023---2026-09-23) and
+[upgrade instructions](#upgrade-an-existing-installation).
+
 Brainstorming Intent Continuity (BIC) is an explicit companion Codex Skill for
 [Superpowers](https://github.com/obra/superpowers) Brainstorming.
 
@@ -109,22 +113,22 @@ already belong to your projects.
 
 ### Upgrade an existing installation
 
-Version `0.2.2` includes all changes since stable `0.2.0`. Version `0.2.1`
-was an unpublished preparation version; there is no separate `0.2.1` release
-to install first. The cumulative changes are:
+Version `0.2.3` clarifies three parts of BIC's companion role with Superpowers
+`6.4.1`:
 
-- one truthful status on each turn using BIC, with activation and update
-  receipts combined and no extra operation solely to display that status;
-- reading only the reference sections needed for the operation and reusing
-  valid exact state, with focused post-apply `--current-only` validation;
-- carrying agreed current or saved intent into the same native spec and its
-  applicable planning and review, preserving scope, evidence standards,
-  accepted approximations and limits without adding completion conditions;
-- replacing superseded operative wording, and asking for explicit ending
-  confirmation when the complete agreed result is reviewable while respecting
-  independent work and explicit stops;
-- pausing dependent work on partial activation while independent authorized
-  work continues, with structural loading and forward-only recovery boundaries.
+- supply agreed intent to the selected native probe, in-chat design, or written
+  spec, without introducing another workflow or requiring a spec for every task;
+- reuse only the Shared Understanding and approvals already established for the
+  current scope; BIC input does not approve a new artifact or waive remaining
+  native prerequisites, including outstanding approvals;
+- keep a round open until explicit ending confirmation, while allowing the
+  ending question when the complete result is reviewable; preserve actual user
+  deferrals and stops, and continue already authorized native work.
+
+This version also includes the earlier README diagram-contract test correction.
+It retains the changes shipped in `0.2.2`, which included the cumulative work
+since stable `0.2.0`. Version `0.2.1` was an unpublished preparation version;
+there is no separate `0.2.1` release to install first.
 
 Existing schema 2 projects need no migration. Schema 1 writes still require
 explicit project migration authority; upgrading the plugin does not migrate
@@ -151,7 +155,7 @@ codex plugin list --marketplace gentlejinqi-bic --json
 ```
 
 Confirm that `brainstorming-intent-continuity@gentlejinqi-bic` is installed,
-enabled, and reports version `0.2.2`. If it reports another version, the upgrade
+enabled, and reports version `0.2.3`. If it reports another version, the upgrade
 is not yet verified.
 
 Start a new Codex task after upgrading so the released Skill is loaded into
@@ -464,7 +468,8 @@ update or reapprove a spec.
 
 Reuse native Shared Understanding and approvals already established for the
 current scope. BIC input does not approve a newly proposed artifact or waive
-the selected native path's remaining prerequisites.
+the selected native path's remaining prerequisites, including outstanding native
+approvals.
 Before forming relevant content in the selected native design artifact—a probe,
 in-chat design, or written spec—obtain and actually consider the agreed BIC input.
 This includes the corresponding current/history of an armed, associated round
@@ -591,7 +596,7 @@ being migrated silently.
 
 ### Explicit schema 1 migration
 
-The `0.2.2` writer reads and validates schema 1 without changing it. Before
+The writer bundled with `0.2.3` reads and validates schema 1 without changing it. Before
 writing that project's old records, obtain project migration authority and run
 this command using the same runtime helper/project setup above:
 
@@ -670,7 +675,7 @@ or inaccurate.
 
 ## Compatibility
 
-Version `0.2.2` preserves the schema 2 storage and explicit discussion rounds
+Version `0.2.3` preserves the schema 2 storage and explicit discussion rounds
 from `0.2.0`; existing schema 2 projects need no migration. Existing full
 validation, its JSON receipt and complete-registry snapshot checks are
 unchanged. Current-only validation requires an exact record ID and expected
@@ -678,20 +683,20 @@ revision; it checks manifest metadata and the selected current dependencies,
 including correction parts, without auditing unrelated record bodies or old
 saved views.
 
-The earlier preparation passed 99 mechanical tests (29 CLI, 46 schema 2,
-9 package and 15 validation-scope tests). These are automated checks, not 99
-model conversations, and are not presented as a new run of the complete suite
-for `0.2.2`. This release's local checks cover version metadata, public package
-contracts and documentation consistency. They do not establish general
-thinking-quality or net-efficiency gains. Installation and structural Skill
-loading must be checked in a new task after upgrading; local source preparation
-alone does not establish either. Validation scope is recorded in the changelog.
+The final `0.2.3` instruction revision passed 99 mechanical tests (29 CLI,
+46 schema 2, 9 package and 15 validation-scope tests). These are automated checks,
+not 99 model conversations. Release preparation checks version metadata, public
+package contracts and documentation consistency while reusing the existing
+behavior evidence. Installation and structural Skill loading must be checked
+in a new task after upgrading; local source preparation alone establishes neither.
 
-The unreleased Superpowers 6.4.1 adaptation has separate local validation:
-99 automated checks, targeted lifecycle and native-execution cases, and nine
-synthetic cases in real project environments. A probe-approval failure and its
-targeted follow-up are retained in the [Unreleased notes](CHANGELOG.md#unreleased).
-These observations do not establish universal compatibility or quality gains.
+Validation with Superpowers `6.4.1` also includes targeted lifecycle and
+native-execution cases and nine synthetic cases in real project environments.
+The earlier candidate's probe-approval failure, its targeted final-revision
+follow-up, and the limits of those observations are retained in the
+[0.2.3 notes](CHANGELOG.md#023---2026-09-23). The earlier cases were not all rerun
+on the final instruction revision. These observations do not establish universal
+compatibility, general thinking-quality gains, or net-efficiency gains.
 
 For historical compatibility, release `0.1.4` was verified on Linux with
 Superpowers `6.3.0` and Codex CLI `0.149.1`. The deterministic writer requires

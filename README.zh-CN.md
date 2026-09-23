@@ -2,6 +2,9 @@
 
 [English](README.md)
 
+**当前版本 0.2.3** 澄清与 Superpowers 6.4.1 配合使用时的意图连续性约定。
+请参阅[本版变化](CHANGELOG.md#023---2026-09-23)及[更新方法](#更新已有安装)。
+
 Brainstorming Intent Continuity（BIC）是一个与
 [Superpowers](https://github.com/obra/superpowers) Brainstorming 显式配对使用的
 Codex companion Skill。
@@ -96,18 +99,18 @@ codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 
 ### 更新已有安装
 
-`0.2.2` 包含自稳定版 `0.2.0` 以来的全部变化。`0.2.1` 是未发布的准备版本，无需先安装
-一个单独的 `0.2.1` 发布版。本次累计变化包括：
+`0.2.3` 澄清 BIC 与 Superpowers `6.4.1` 配合使用时的三项外挂职责：
 
-- 实际使用 BIC 的回合给出一次真实状态，合并激活与更新回执，不为显示状态额外执行操作；
-- 按当前操作读取所需参考章节、复用有效的准确状态，并在 apply 后使用 `--current-only`
-  定向验证；
-- 将已约定的当前或保存版意图承接到同一原生 spec 及适用的计划和审查，保留范围、证据
-  标准、已接受的近似与限制，不另加完成条件；
-- 替换已失效的现行表述，在完整约定结果可供审阅时请求明确结束确认，同时尊重独立工作
-  和明确停止指令；
-- 部分激活时暂停依赖激活的工作、继续独立获授权的工作，保留结构化加载和 forward-only
-  恢复边界。
+- 将已约定的意图用于所选原生 probe、对话内设计或书面 spec，不另建流程，也不要求
+  每项任务都生成 spec；
+- 只复用当前范围内已经建立的 Shared Understanding 和已经取得的批准；BIC 输入
+  不批准新产物，也不免除尚需满足的原生前提，包括尚未完成的批准；
+- 在明确结束确认前保持本轮 open，同时允许在完整结果可供审阅时询问结束；保留用户
+  实际提出的推迟或停止，并继续已获授权的原生工作。
+
+本版也纳入此前的 README 图文契约测试修正，并保留 `0.2.2` 已发布的变化；`0.2.2`
+包含了自稳定版 `0.2.0` 以来的累计工作。`0.2.1` 是未发布的准备版本，无需先安装一个
+单独的 `0.2.1` 发布版。
 
 已有 schema 2 项目无需迁移；schema 1 写入仍需该项目明确授权迁移。插件更新不会迁移
 记录。完整变化与限制见 [CHANGELOG.md](CHANGELOG.md)。
@@ -132,7 +135,7 @@ codex plugin add brainstorming-intent-continuity@gentlejinqi-bic
 codex plugin list --marketplace gentlejinqi-bic --json
 ```
 
-确认 `brainstorming-intent-continuity@gentlejinqi-bic` 已安装、已启用且版本为 `0.2.2`。
+确认 `brainstorming-intent-continuity@gentlejinqi-bic` 已安装、已启用且版本为 `0.2.3`。
 若显示其他版本，则尚未验证更新成功。
 
 更新后请新建一个 Codex 任务，使已发布的 Skill 加载到新任务上下文。
@@ -485,7 +488,7 @@ closed，controller 必须重新读取当前权威；它不会静默覆盖更新
 
 ### 显式迁移 schema 1
 
-`0.2.2` writer 可以只读查看和验证 schema 1。写入该项目旧记录前，应取得该项目的迁移
+`0.2.3` 随附的 writer 可以只读查看和验证 schema 1。写入该项目旧记录前，应取得该项目的迁移
 权限，再使用上面的运行时 helper/项目变量执行：
 
 ```bash
@@ -548,21 +551,20 @@ Markdown 权威。
 
 ## 兼容性
 
-`0.2.2` 保留 `0.2.0` 的 schema 2 存储与显式讨论轮次；已有 schema 2 项目无需迁移。
+`0.2.3` 保留 `0.2.0` 的 schema 2 存储与显式讨论轮次；已有 schema 2 项目无需迁移。
 原有完整 validate、其 JSON 回执及完整 registry snapshot 检查保持不变。current-only
 验证要求准确的 record ID 与 expected revision，检查 manifest 元数据和所选当前记录的
 依赖（包括 correction parts），不审计无关记录正文或旧保存视图。
 
-此前准备已通过 99 项机械测试（29 项 CLI、46 项 schema 2、9 项包检查和 15 项验证范围
-测试）。这些是自动化检查，不是 99 场模型对话，也不作为 `0.2.2` 完整套件新一轮执行的
-结果。本版本地检查覆盖版本元数据、公开包契约与文档一致性，不能证明普遍思考质量或
-净效率提升。安装及结构化 Skill 加载需在更新后的新任务中验收，本地源码准备本身不证明
-这两项已经完成。验证范围记录于 changelog。
+`0.2.3` 最终指令修订已通过 99 项机械测试（29 项 CLI、46 项 schema 2、9 项包检查和
+15 项验证范围测试）。这些是自动化检查，不是 99 场模型对话。发布准备检查版本元数据、
+公开包契约与文档一致性，并复用已有行为证据。安装及结构化 Skill 加载需在更新后的新
+任务中验收，本地源码准备本身不证明这两项已经完成。
 
-尚未发布的 Superpowers 6.4.1 适配有独立的本地验证：99 项自动化检查、针对生命周期和
-原生执行的案例，以及九个实际 Project 环境中的合成案例。probe 批准失败及其针对性
-复验都保留在 [Unreleased 说明](CHANGELOG.md#unreleased)中；这些观察不证明普遍兼容性
-或质量提升。
+与 Superpowers `6.4.1` 配合的验证还包括生命周期、原生执行案例，以及九个实际 Project
+环境中的合成案例。较早候选的 probe 批准失败、最终指令修订的针对性复验及观察限制
+均保留在 [0.2.3 说明](CHANGELOG.md#023---2026-09-23)中；并非所有较早案例都在最终
+指令修订下重新执行。这些观察不证明普遍兼容性、普遍思考质量或净效率提升。
 
 历史兼容性方面，发布版 `0.1.4` 曾在 Linux 环境中使用 Superpowers `6.3.0` 与 Codex CLI
 `0.149.1` 完成验证。确定性 writer 需要 Python `3.9+` 和 POSIX 文件锁。当前不支持原生

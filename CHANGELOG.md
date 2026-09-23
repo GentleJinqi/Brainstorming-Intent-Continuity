@@ -5,6 +5,8 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-09-23
+
 ### English
 
 - Align the bilingual README with Superpowers 6.4.1 responsibilities: reuse
@@ -21,9 +23,14 @@ The project follows [Semantic Versioning](https://semver.org/).
   that absence as a state, preserve actual user deferrals or stops, and keep
   already authorized native work moving.
 - These are instruction and documentation clarifications, not a new storage or
-  workflow mechanism. Writer, storage schema, and version metadata are unchanged.
+  workflow mechanism. Writer and storage schema are unchanged; plugin version
+  metadata is now `0.2.3`.
   Candidate behavior must be assessed separately from mechanical package tests;
   these changes do not establish general quality or efficiency gains.
+- Include the previously unpublished README diagram-contract test correction:
+  check the native/companion relationship by labelled roles rather than fixed
+  Mermaid node identifiers. Refresh the bilingual current-version overview and
+  upgrade guidance without changing the companion diagram topology.
 - Validation on Linux with Superpowers 6.4.1: the final instruction revision passed
   all 99 automated checks. An earlier candidate restored the missing ending
   inquiry in one resumed-discussion comparison, with the same 7/7 external code
@@ -48,8 +55,12 @@ The project follows [Semantic Versioning](https://semver.org/).
   所选原生路径尚需满足的前提；原本不需要 spec 或 plan 的路径不会因此增加。
 - 澄清缺少结束确认会使本轮保持 open，但本身不禁止在完整结果到达审阅点时询问结束。
   将缺少确认记为状态，保留用户实际提出的推迟或停止，并继续已获授权的原生工作。
-- 本次为指令与说明澄清，不新增存储或流程机制；writer、存储 schema 和版本元数据
-  保持不变。候选行为须与机械包测试分别评估；这些修改不证明普遍质量或效率收益。
+- 本次为指令与说明澄清，不新增存储或流程机制；writer 与存储 schema 保持不变，
+  插件版本元数据更新为 `0.2.3`。候选行为须与机械包测试分别评估；这些修改不证明
+  普遍质量或效率收益。
+- 纳入此前未发布的 README 图文契约测试修正：依据标注的职责检查原生流程与外挂的
+  关系，不再依赖固定 Mermaid 节点标识。更新双语当前版本介绍和升级指引，保留
+  既有外挂图的关系。
 - 在 Linux 与 Superpowers 6.4.1 下，最终指令修订通过全部 99 项自动化检查。较早候选
   在一次暂停讨论恢复对照中补上了基线遗漏的结束询问，同一外部代码检查仍为 7/7；
   一个 SDD 案例通过 24/24 外部 API/CLI 检查。九个实际 Project 环境中的合成案例
@@ -311,7 +322,8 @@ in `0.2.2`; the dated validation below describes that earlier preparation only.
   review.
 - A GitHub repository marketplace package and 19 deterministic writer tests.
 
-[Unreleased]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.0...v0.2.2
 [0.2.1]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/commit/0fb64f012a6af6298d11b1d9196c6ecf5364fefe
 [0.2.0]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.1.4...v0.2.0

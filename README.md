@@ -310,6 +310,11 @@ before proposing completion; discussion-only results can end without a spec or
 plan. Thanks, silence, a task switch, a spec, or a revision count cannot replace
 explicit ending confirmation.
 
+Missing ending confirmation keeps the round open; it does not by itself prohibit
+asking at that review point. Record the absence as a state, not an invented
+prohibition in BIC or native materials. Preserve actual user deferrals, pauses,
+and stops.
+
 An `end` update records that confirmation as a new revision and saves its original
 version in the same publication. Ending grants no successor authority. An open
 BIC round does not block already authorized native discussion, drafting, review,
@@ -455,16 +460,19 @@ new handoff summary in place of the originals. A saved version preserves the
 then-current grounds; it does not override later user authority or automatically
 update or reapprove a spec.
 
-## Supplement the same native spec
+## Supplement the same native design
 
-When native Brainstorming needs a spec, obtain and consider the agreed BIC input
-before forming the relevant design sections in that same native design and
-review. This includes the corresponding current/history of an armed, associated
-round or an agreed saved input from an ended round. The exact version already
-obtained in context can be reused. The spec still draws on conversation, project
-facts, applicable requirements, native exploration and tradeoffs, and the BIC
-supplement. Effective user constraints keep their authority; rejected directions
-stay history. Initial arming does not start a second exploration process.
+Reuse native Shared Understanding and approvals already established for the
+current scope. BIC input does not approve a newly proposed artifact or waive
+the selected native path's remaining prerequisites.
+Before forming relevant content in the selected native design artifact—a probe,
+in-chat design, or written spec—obtain and actually consider the agreed BIC input.
+This includes the corresponding current/history of an armed, associated round
+or an agreed saved input from an ended round. The exact version already obtained
+in context can be reused. The native artifact still draws on conversation,
+project facts, applicable requirements, native exploration and tradeoffs, and
+the BIC supplement. Effective user constraints keep their authority; rejected
+directions stay history. Initial arming does not start a second exploration.
 
 If an independent discussion ends before a later spec, pass its actual saved
 version and necessary reading instruction through the existing handoff. Reading
@@ -472,16 +480,16 @@ that input does not reopen the discussion. A new revision that records only
 ending facts does not invalidate a semantically unchanged spec; a substantive
 requirement change calls for repair and verification of the affected scope.
 
-Express relevant requirements naturally in the native spec, with exact references
+Express relevant requirements naturally in the native artifact, with exact references
 where useful. Include the BIC pointer and reading instruction in the existing
-native review handoff, and repair omissions in that same spec. A link alone
+native review handoff, and repair omissions in that same artifact. A link alone
 does not express a requirement. BIC creates no second spec, required BIC headings,
 extra review report, or second approval flow. Superpowers Skill files remain
 unchanged. BIC supplies input to the existing native workflow; its methods and
 approvals remain subject to current user, project and runtime authority. BIC
 adds no native stages or approval gates and does not require an already authorized
 step to be approved again; its own explicit round-ending confirmation remains.
-Native writing-plans consumes the same spec. Carry the
+When applicable, native writing-plans consumes the same spec. Carry the
 accepted conditions, boundaries, necessary rationale, and observable outcomes
 into the applicable plan, delegation, and execution review; matching task names,
 feature presence, or test counts alone do not establish fidelity. Use the BIC
@@ -678,6 +686,12 @@ contracts and documentation consistency. They do not establish general
 thinking-quality or net-efficiency gains. Installation and structural Skill
 loading must be checked in a new task after upgrading; local source preparation
 alone does not establish either. Validation scope is recorded in the changelog.
+
+The unreleased Superpowers 6.4.1 adaptation has separate local validation:
+99 automated checks, targeted lifecycle and native-execution cases, and nine
+synthetic cases in real project environments. A probe-approval failure and its
+targeted follow-up are retained in the [Unreleased notes](CHANGELOG.md#unreleased).
+These observations do not establish universal compatibility or quality gains.
 
 For historical compatibility, release `0.1.4` was verified on Linux with
 Superpowers `6.3.0` and Codex CLI `0.149.1`. The deterministic writer requires

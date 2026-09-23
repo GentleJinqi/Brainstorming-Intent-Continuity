@@ -103,8 +103,11 @@ the earlier round completed, was cancelled, or ended. Resolve identity from the
 agreed result; ask once only if ambiguity materially changes outcome or ownership.
 
 When the whole agreed result reaches its applicable review point, explicitly
-ask. A required written spec is part of that result; local agreement or an
-intermediate artifact is insufficient:
+ask. Missing ending confirmation keeps the round open; it does not by itself
+prohibit asking at that review point. Record that absence as a state, not as an
+invented prohibition in BIC or native materials. Preserve any actual user
+deferral, pause, or stop. A required written spec is part of that result; local
+agreement or an intermediate artifact is insufficient:
 
 > Have the questions agreed for this round been sufficiently answered? Do you
 > confirm that these results can be delivered and this Brainstorming/BIC round ended?
@@ -333,30 +336,36 @@ discussion ends before a later native spec is written.
 ## Supply the same native design with real BIC input
 
 Use BIC where the current question calls for accepted constraints, reasons, or
-rejected directions; arming does not start another exploration. When the native
-workflow needs a spec and a BIC result is associated, including an ended one,
-acquire and actually consider its current/history or saved-version content
-before forming the relevant design sections. Exact content already acquired
-in the current context need not be read again. Read ordinary two-file records
+rejected directions; arming does not start another exploration. Reuse the native
+shared understanding and approvals already established for the current scope;
+BIC input does not approve a newly proposed artifact or waive the selected native
+path's remaining prerequisites. When the native workflow forms its selected
+design artifact (a probe, in-chat design, or written spec) and a BIC result is
+associated, including an ended one, acquire
+and actually consider its current/history or saved-version content before
+forming the relevant content. Exact content already acquired in the current
+context need not be read again. Read ordinary two-file records
 normally; for long records use the effective-topic
 entry and concrete history questions described above. Do not skip the agreed
 BIC input because the visible conversation seems sufficient.
 
-The spec combines current conversation, project facts, applicable requirements,
-native design analysis, and the actual BIC supplement. Carry each accepted
-constraint with its agreed scope, evidence standard, approximations and limits.
+The selected native artifact combines current conversation, project facts,
+applicable requirements, native design analysis, and the actual BIC supplement.
+Carry each accepted constraint with its agreed scope, evidence standard,
+approximations and limits.
 A stronger guarantee or a merely possible concern is not a new completion
 condition; reopening an accepted choice needs a concrete conflict, defect, or
 changed requirement. Rejected and withdrawn directions retain historical
 status. Put relevant requirements, concrete conditions, boundaries,
-necessary reasons, and observable results naturally in the spec's own sections,
+necessary reasons, and observable results naturally in that artifact,
 with exact source references where useful. A final link alone does not express
-a requirement, and BIC headings do not dictate the spec's structure.
+a requirement, and BIC headings do not dictate its structure.
 
 When the native review passes materials to another reader, include the exact
 BIC pointer and reading instruction in that existing handoff. Repair actual
-omissions or distortions in the same spec. Do not create a parallel BIC spec,
-BIC review report, or second approval flow. Do not modify native Skill files.
+omissions or distortions in the same native artifact. Do not create a parallel
+BIC spec, BIC review report, or second approval flow. Do not modify native Skill
+files.
 Supply BIC input to the existing native workflow; its methods and approvals
 remain subject to current user, project, and runtime authority. BIC adds no
 native stages or approval gates and does not require an already authorized step to be

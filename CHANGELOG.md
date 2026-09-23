@@ -11,15 +11,53 @@ The project follows [Semantic Versioning](https://semver.org/).
   native Shared Understanding and the existing spike, bounded, and architectural
   paths; leave planning, execution ledgers, and stage approvals to the native
   workflow. Clarify optional BIC use and read-only use of existing records.
-- Documentation alignment only. Behavioral mechanisms, Skill instructions,
-  writer, storage schema, and version metadata are unchanged.
+- Clarify the Skill's existing same-native-design input contract for the selected
+  artifact: a probe, in-chat design, or written spec. Reuse native Shared
+  Understanding and approvals already established for the current scope; retain
+  the selected native path's remaining prerequisites. No spec or plan is added
+  to paths that do not need one.
+- Clarify that missing ending confirmation keeps the round open but does not
+  itself prohibit asking when the whole result reaches its review point. Record
+  that absence as a state, preserve actual user deferrals or stops, and keep
+  already authorized native work moving.
+- These are instruction and documentation clarifications, not a new storage or
+  workflow mechanism. Writer, storage schema, and version metadata are unchanged.
+  Candidate behavior must be assessed separately from mechanical package tests;
+  these changes do not establish general quality or efficiency gains.
+- Validation on Linux with Superpowers 6.4.1: the final instruction revision passed
+  all 99 automated checks. An earlier candidate restored the missing ending
+  inquiry in one resumed-discussion comparison, with the same 7/7 external code
+  checks; an SDD case passed 24/24 external API/CLI checks. Nine synthetic cases in
+  real project environments completed input consumption, limited delivery,
+  explicit ending inquiry, and saving after an actual acceptance reply.
+- The first candidate's feasibility probe skipped native approval despite correct
+  sample semantics. After narrowing approval reuse, a clean rerun requested
+  approval before execution and passed the nine sample checks after approval.
+  Earlier observations remain associated with the earlier instruction revision.
+  These are bounded observations, not improvement rates: several runs used global
+  memory, exact worker dispatch input was not captured, and new-installation
+  acceptance remains separate.
 
 ### 简体中文
 
 - 在双语 README 中对齐 Superpowers 6.4.1 的职责：复用原生 Shared Understanding
   及既有 spike、bounded、architectural 路径，计划、执行账本和阶段批准仍归原生流程；
   说明 BIC 可选启用，既存记录可以只读消费。
-- 本次仅为说明对齐；行为机制、Skill 指令、writer、存储 schema 和版本元数据均未改变。
+- 在 Skill 中澄清既有的同一原生设计输入约定，明确适用于所选载体：probe、对话内设计或
+  书面 spec。复用当前范围内已建立的原生 Shared Understanding 和已取得的批准，保留
+  所选原生路径尚需满足的前提；原本不需要 spec 或 plan 的路径不会因此增加。
+- 澄清缺少结束确认会使本轮保持 open，但本身不禁止在完整结果到达审阅点时询问结束。
+  将缺少确认记为状态，保留用户实际提出的推迟或停止，并继续已获授权的原生工作。
+- 本次为指令与说明澄清，不新增存储或流程机制；writer、存储 schema 和版本元数据
+  保持不变。候选行为须与机械包测试分别评估；这些修改不证明普遍质量或效率收益。
+- 在 Linux 与 Superpowers 6.4.1 下，最终指令修订通过全部 99 项自动化检查。较早候选
+  在一次暂停讨论恢复对照中补上了基线遗漏的结束询问，同一外部代码检查仍为 7/7；
+  一个 SDD 案例通过 24/24 外部 API/CLI 检查。九个实际 Project 环境中的合成案例
+  完成了输入消费、有限交付、明确结束询问，以及实际接受答复后的结束保存。
+- 第一版候选的可行性 probe 虽样本语义正确，却跳过了原生批准；收窄批准复用含义后，
+  干净复验先请求批准，再于获得批准后通过九个样本检查。较早结果仍归属于较早指令
+  修订。这些有限观察不代表提升率：多项运行使用了全局 memory，未捕获精确 worker
+  分派输入，更新安装后的使用验收仍是独立事项。
 
 ## [0.2.2] - 2026-09-13
 

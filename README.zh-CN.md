@@ -188,7 +188,7 @@ Task history 与 BIC 默认值之上的 handoff ownership；BIC 不得覆盖该�
 
 ## 整体工作方式
 
-在 [Superpowers 6.4.1](https://github.com/obra/superpowers/blob/v6.4.1/skills/brainstorming/SKILL.md)
+在 [Superpowers 6.4.2](https://github.com/obra/superpowers/blob/v6.4.2/skills/brainstorming/SKILL.md)
 中，原生 Brainstorming 通过 Shared Understanding 对齐目标、约束和成功条件。BIC 复用
 这份理解，向所选原生路径提供有关的已对齐意图：spike 的问题、探针与建议，bounded 的
 对话内设计，或 architectural 的书面 spec。这三条路径在 6.3.0 中已经存在。
@@ -565,6 +565,17 @@ Markdown 权威。
 环境中的合成案例。较早候选的 probe 批准失败、最终指令修订的针对性复验及观察限制
 均保留在 [0.2.3 说明](CHANGELOG.md#023---2026-09-23)中；并非所有较早案例都在最终
 指令修订下重新执行。这些观察不证明普遍兼容性、普遍思考质量或净效率提升。
+
+针对 Superpowers `6.4.2` 的增量源码审查未发现 BIC `0.2.3` 必须修改之处。该版
+writing-plans 强调精确接口、具体值、测试断言和可检查的步骤，不再默认展开普通实现
+正文；原生 self-review 与计划批准保持不变。一组有、无 BIC 的合成 plan-only 对照中，
+两份计划都保留了已批准的具体条件、拒绝方向及其理由，本例未显示 BIC 的额外语义收益。
+这一 plan-only 结果不证明实现正确、下游实际消费、普遍兼容性或净效率提升。
+
+另一次对 BIC 组计划的本地 SDD 实际执行在最终实现中保留了共享测试条件，未改写已结束的 BIC 输入，
+也未增加 BIC 审批门槛；独立 API 与 CLI 检查在各自接口上均通过了 11 个字面样例。
+这些合成观察不证明生产或全部 Project 兼容、普遍质量收益，亦未逐字核实每个 worker
+收到的全部输入。
 
 历史兼容性方面，发布版 `0.1.4` 曾在 Linux 环境中使用 Superpowers `6.3.0` 与 Codex CLI
 `0.149.1` 完成验证。确定性 writer 需要 Python `3.9+` 和 POSIX 文件锁。当前不支持原生

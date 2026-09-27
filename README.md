@@ -223,7 +223,7 @@ hooks.
 
 ## How the workflow behaves
 
-In [Superpowers 6.4.1](https://github.com/obra/superpowers/blob/v6.4.1/skills/brainstorming/SKILL.md),
+In [Superpowers 6.4.2](https://github.com/obra/superpowers/blob/v6.4.2/skills/brainstorming/SKILL.md),
 native Brainstorming establishes Shared Understanding of the intended outcome,
 constraints, and success criteria. BIC reuses that understanding and supplies
 relevant agreed intent to the selected native path: the question, probe, and
@@ -697,6 +697,23 @@ follow-up, and the limits of those observations are retained in the
 [0.2.3 notes](CHANGELOG.md#023---2026-09-23). The earlier cases were not all rerun
 on the final instruction revision. These observations do not establish universal
 compatibility, general thinking-quality gains, or net-efficiency gains.
+
+An incremental source review for Superpowers `6.4.2` identified no required
+change to BIC `0.2.3`. Its writing-plans update emphasizes exact interfaces,
+values, test assertions, and checkable steps, leaving ordinary implementation
+bodies to the implementer; native self-review and plan approval remain unchanged. A synthetic
+plan-only comparison with and without BIC preserved the approved conditions,
+rejected directions, and rationale in both plans. This case showed no added
+semantic benefit from BIC. The plan-only result does not establish implementation
+correctness, downstream consumption, universal compatibility, or net-efficiency
+gains.
+
+A separate local SDD execution of the BIC plan preserved the shared test
+conditions in the resulting implementation, kept the ended BIC input unchanged,
+and completed without an extra BIC approval gate. Independent API and CLI checks
+passed for 11 literal examples at each interface. These synthetic observations
+do not establish production or all-project compatibility, a general quality
+advantage, or the exact contents of every worker's dispatched input.
 
 For historical compatibility, release `0.1.4` was verified on Linux with
 Superpowers `6.3.0` and Codex CLI `0.149.1`. The deterministic writer requires

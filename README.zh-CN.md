@@ -2,8 +2,9 @@
 
 [English](README.md)
 
-**当前版本 0.2.3** 澄清与 Superpowers 6.4.1 配合使用时的意图连续性约定。
-请参阅[本版变化](CHANGELOG.md#023---2026-09-23)及[更新方法](#更新已有安装)。
+**当前版本：BIC 0.2.3。** 已针对 **Superpowers 6.4.2** 完成增量源码审查和有限合成检查，
+未发现必须修改 BIC 产品的地方。请参阅[兼容性证据与限制](#兼容性)、
+[本版变化](CHANGELOG.md#023---2026-09-23)及[更新方法](#更新已有安装)。
 
 Brainstorming Intent Continuity（BIC）是一个与
 [Superpowers](https://github.com/obra/superpowers) Brainstorming 显式配对使用的
@@ -99,7 +100,10 @@ codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 
 ### 更新已有安装
 
-`0.2.3` 澄清 BIC 与 Superpowers `6.4.1` 配合使用时的三项外挂职责：
+如果已经安装 BIC `0.2.3`，无需因本次 Superpowers `6.4.2` 兼容性审查更新或重新安装 BIC。
+使用较早 BIC 版本的用户仍可按下方步骤升级。
+
+`0.2.3` 原始发布针对 Superpowers `6.4.1` 澄清了三项外挂职责：
 
 - 将已约定的意图用于所选原生 probe、对话内设计或书面 spec，不另建流程，也不要求
   每项任务都生成 spec；
@@ -115,7 +119,7 @@ codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 已有 schema 2 项目无需迁移；schema 1 写入仍需该项目明确授权迁移。插件更新不会迁移
 记录。完整变化与限制见 [CHANGELOG.md](CHANGELOG.md)。
 
-本版发布后，先刷新已经配置的 marketplace：
+从较早 BIC 版本升级时，先刷新已经配置的 marketplace：
 
 ```bash
 codex plugin marketplace upgrade gentlejinqi-bic
@@ -561,7 +565,7 @@ Markdown 权威。
 公开包契约与文档一致性，并复用已有行为证据。安装及结构化 Skill 加载需在更新后的新
 任务中验收，本地源码准备本身不证明这两项已经完成。
 
-与 Superpowers `6.4.1` 配合的验证还包括生命周期、原生执行案例，以及九个实际 Project
+此前针对 Superpowers `6.4.1` 的历史验证包括生命周期、原生执行案例，以及九个实际 Project
 环境中的合成案例。较早候选的 probe 批准失败、最终指令修订的针对性复验及观察限制
 均保留在 [0.2.3 说明](CHANGELOG.md#023---2026-09-23)中；并非所有较早案例都在最终
 指令修订下重新执行。这些观察不证明普遍兼容性、普遍思考质量或净效率提升。

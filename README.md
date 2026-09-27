@@ -2,8 +2,10 @@
 
 [简体中文](README.zh-CN.md)
 
-**Version 0.2.3** clarifies intent continuity with Superpowers 6.4.1.
-See the [release changes](CHANGELOG.md#023---2026-09-23) and
+**Current version: BIC 0.2.3.** Reviewed with **Superpowers 6.4.2**:
+the incremental source review and bounded synthetic checks identified no required
+BIC product changes. See the [compatibility evidence and limits](#compatibility),
+[release changes](CHANGELOG.md#023---2026-09-23), and
 [upgrade instructions](#upgrade-an-existing-installation).
 
 Brainstorming Intent Continuity (BIC) is an explicit companion Codex Skill for
@@ -113,8 +115,12 @@ already belong to your projects.
 
 ### Upgrade an existing installation
 
-Version `0.2.3` clarifies three parts of BIC's companion role with Superpowers
-`6.4.1`:
+If BIC `0.2.3` is already installed, this Superpowers `6.4.2` compatibility
+review requires no BIC update or reinstallation. Users of earlier BIC versions
+can follow the upgrade steps below.
+
+The original `0.2.3` release, prepared against Superpowers `6.4.1`, clarified
+three parts of BIC's companion role:
 
 - supply agreed intent to the selected native probe, in-chat design, or written
   spec, without introducing another workflow or requiring a spec for every task;
@@ -134,7 +140,7 @@ Existing schema 2 projects need no migration. Schema 1 writes still require
 explicit project migration authority; upgrading the plugin does not migrate
 records. See [CHANGELOG.md](CHANGELOG.md) for the complete changes and limits.
 
-After the release is published, refresh the configured marketplace first:
+To upgrade from an earlier BIC version, first refresh the configured marketplace:
 
 ```bash
 codex plugin marketplace upgrade gentlejinqi-bic
@@ -690,7 +696,7 @@ package contracts and documentation consistency while reusing the existing
 behavior evidence. Installation and structural Skill loading must be checked
 in a new task after upgrading; local source preparation alone establishes neither.
 
-Validation with Superpowers `6.4.1` also includes targeted lifecycle and
+Historical validation with Superpowers `6.4.1` included targeted lifecycle and
 native-execution cases and nine synthetic cases in real project environments.
 The earlier candidate's probe-approval failure, its targeted final-revision
 follow-up, and the limits of those observations are retained in the

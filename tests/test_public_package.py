@@ -138,17 +138,24 @@ class PublicPackageContractTestCase(unittest.TestCase):
     def test_existing_installation_upgrade_path_is_bilingual_and_complete(self):
         commands = (
             "codex plugin marketplace upgrade gentlejinqi-bic",
+            "codex plugin list --marketplace gentlejinqi-bic --json",
             "codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic",
             "codex plugin add brainstorming-intent-continuity@gentlejinqi-bic",
-            "codex plugin list",
         )
         english = (REPOSITORY_ROOT / "README.md").read_text(encoding="utf-8")
         chinese = (REPOSITORY_ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
 
-        for command in commands:
-            with self.subTest(command=command):
-                self.assertIn(command, english)
-                self.assertIn(command, chinese)
+        for doc, heading in ((english, "Upgrade an existing installation"), (chinese, "更新已有安装")):
+            with self.subTest(heading=heading):
+                install, _, rest = doc.partition(f"### {heading}\n")
+                self.assertIn("codex plugin marketplace add GentleJinqi/Brainstorming-Intent-Continuity", install)
+                self.assertIn("codex plugin add brainstorming-intent-continuity@gentlejinqi-bic", install)
+                upgrade = rest.split("\n## ", 1)[0]
+                for command in commands:
+                    self.assertIn(command, upgrade)
+                # Check the refreshed version before considering a reinstall.
+                positions = [upgrade.index(command) for command in commands]
+                self.assertEqual(positions, sorted(positions))
 
         normalized_english = " ".join(english.split())
         self.assertIn("Start a new Codex task after upgrading", normalized_english)
@@ -164,13 +171,13 @@ class PublicPackageContractTestCase(unittest.TestCase):
             normalized_chinese,
         )
 
-    def test_v023_release_metadata_and_documentation_links(self):
+    def test_v030_release_metadata_and_documentation_links(self):
         manifest = json.loads(
             (PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text(
                 encoding="utf-8"
             )
         )
-        self.assertEqual(manifest["version"], "0.2.3")
+        self.assertEqual(manifest["version"], "0.3.0")
         marketplace = json.loads(
             (REPOSITORY_ROOT / ".agents" / "plugins" / "marketplace.json")
             .read_text(encoding="utf-8")
@@ -188,6 +195,11 @@ class PublicPackageContractTestCase(unittest.TestCase):
         )
 
         changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## [0.3.0] - 2026-12-12", changelog)
+        self.assertIn("## [Unreleased]", changelog)
+        compare = "https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare"
+        self.assertIn(f"[Unreleased]: {compare}/v0.3.0...HEAD", changelog)
+        self.assertIn(f"[0.3.0]: {compare}/v0.2.3...v0.3.0", changelog)
         self.assertIn("## [0.2.3] - 2026-09-23", changelog)
         self.assertIn("compare/v0.2.2...v0.2.3", changelog)
         self.assertIn("## [0.2.2] - 2026-09-13", changelog)
@@ -213,11 +225,11 @@ class PublicPackageContractTestCase(unittest.TestCase):
 
     def test_superpowers_710_documentation(self):
         changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        unreleased = changelog.split("## [Unreleased]", 1)[1].split("\n## [", 1)[0]
+        release = changelog.partition("## [0.3.0] - 2026-12-12")[2].split("\n## [", 1)[0]
         for language in ("English", "简体中文"):
             with self.subTest(language=language):
-                section = unreleased.split(f"### {language}", 1)[-1].split("\n### ", 1)[0]
-                self.assertIn(f"### {language}", unreleased)
+                section = release.split(f"### {language}", 1)[-1].split("\n### ", 1)[0]
+                self.assertIn(f"### {language}", release)
                 self.assertIn("7.1.0", section)
                 self.assertIn("commit-snapshot", section)
 
@@ -229,11 +241,14 @@ class PublicPackageContractTestCase(unittest.TestCase):
             with self.subTest(path=filename):
                 doc = (REPOSITORY_ROOT / filename).read_text(encoding="utf-8")
                 intro = doc.split("\n## ", 1)[0]
-                for text in ("0.2.3", "0.3.0", "Superpowers 7.1.0", "(CHANGELOG.md#unreleased)"):
+                for text in ("[BIC 0.3.0](CHANGELOG.md#030---2026-12-12)", "Superpowers 7.1.0"):
                     self.assertIn(text, intro)
+                self.assertNotIn("CHANGELOG.md#unreleased", intro)
+                self.assertNotIn("0.2.3", intro)
                 self.assertIn(f"(#{upgrade.lower().replace(' ', '-')})", intro)
                 upgrade_text = doc.split(f"### {upgrade}\n", 1)[1].split("\n## ", 1)[0]
-                self.assertIn("0.3.0", upgrade_text)
+                self.assertIn("`0.3.0`", upgrade_text)
+                self.assertIn("0.2.3", upgrade_text)
                 # Readers following only the upgrade steps must reach explicit activation.
                 self.assertRegex(upgrade_text, r"(?i)explicitly invoke both Skills|显式调用两个 Skill")
                 self.assertRegex(upgrade_text, r"(?i)pairing status|配对状态")

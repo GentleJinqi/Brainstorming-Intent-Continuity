@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md)
 
-**Stable release [BIC 0.2.3](CHANGELOG.md#023---2026-09-23) · [0.3.0 in preparation](CHANGELOG.md#unreleased)**
+**Stable release [BIC 0.3.0](CHANGELOG.md#030---2026-12-12)**
 
-The candidate targets **Superpowers 7.1.0**. It brings agreed constraints into
+BIC 0.3.0 targets **Superpowers 7.1.0**. It brings agreed constraints into
 short tasks, keeps project design checks independent and protects older records
 from accidental snapshot writes. See [upgrade instructions](#upgrade-an-existing-installation)
 and [compatibility evidence](#compatibility).
@@ -116,12 +116,6 @@ already belong to your projects.
 
 ### Upgrade an existing installation
 
-The commands below install the published version. The 7.1.0 changes described
-here are in the `0.3.0` candidate. Refreshing the marketplace while `0.2.3` is
-current will still give you `0.2.3`. Check the [release list](https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/releases)
-before upgrading. After publication, use the same steps and verify the new
-version in a fresh task.
-
 **Using schema 1 with 0.2.3?** Avoid `commit-snapshot` until an authorized
 [explicit migration](#explicit-schema-1-migration). The older command can change
 the pending flag and commit an unmigrated registry.
@@ -130,29 +124,41 @@ Existing schema 2 projects need no migration. Schema 1 writes still require
 explicit project migration authority; upgrading the plugin does not migrate
 records. See [CHANGELOG.md](CHANGELOG.md) for the complete changes and limits.
 
+If Codex has no `gentlejinqi-bic` marketplace configured, follow the
+[installation steps](#installation) first, then skip to the version check below.
+
 To upgrade from an earlier BIC version, first refresh the configured marketplace:
 
 ```bash
 codex plugin marketplace upgrade gentlejinqi-bic
 ```
 
-If the marketplace refresh fails, stop and keep the currently installed
-version. After a successful refresh, reinstall the plugin from that snapshot:
+If the refresh fails, stop and keep the installed version. After a successful
+refresh, check the installed version and whether the plugin is enabled.
+
+```bash
+codex plugin list --marketplace gentlejinqi-bic --json
+```
+
+Find `brainstorming-intent-continuity@gentlejinqi-bic` in the result.
+
+- If `0.3.0` is installed, skip reinstallation. If disabled, enable it in
+  Codex and check again.
+- If the marketplace offers BIC but it is not installed, use the plugin add
+  command in [Installation](#installation).
+- **Only reinstall if an older version is still installed** and you have
+  verified that the refreshed marketplace comes from
+  [GentleJinqi/Brainstorming-Intent-Continuity](https://github.com/GentleJinqi/Brainstorming-Intent-Continuity)
+  and offers `0.3.0`. If you cannot confirm the source and version, keep the
+  current installation.
 
 ```bash
 codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 codex plugin add brainstorming-intent-continuity@gentlejinqi-bic
 ```
 
-Verify the installed version:
-
-```bash
-codex plugin list --marketplace gentlejinqi-bic --json
-```
-
-Confirm that `brainstorming-intent-continuity@gentlejinqi-bic` is installed,
-enabled, and reports the intended published version (currently `0.2.3`).
-A different version leaves the upgrade unverified.
+After any installation, repeat the version check above. Confirm that BIC
+`0.3.0` is installed and enabled before using it.
 
 Start a new Codex task after upgrading. To use BIC,
 [explicitly invoke both Skills](#start-a-continuity-enabled-brainstorming-task)
@@ -222,7 +228,7 @@ hooks.
 ## How the workflow behaves
 
 [Superpowers 7.1.0](https://github.com/obra/superpowers/blob/v7.1.0/skills/brainstorming/SKILL.md)
-decides how much design and planning a task needs. With the BIC candidate,
+decides how much design and planning a task needs. With BIC enabled,
 the root controller considers associated intent **before the first question,
 judgment or action that depends on it**, even on a direct path. Use the agreed
 current and history files or the specified saved version, with applicable
@@ -607,7 +613,7 @@ being migrated silently.
 
 ### Explicit schema 1 migration
 
-Both versions can read and validate schema 1. The `0.3.0` candidate also
+BIC 0.2.3 and 0.3.0 can read and validate schema 1. BIC `0.3.0` also
 rejects `commit-snapshot` on a valid schema 1 registry with `migration_required`
 (exit 2), regardless of the pending flag. It leaves the records, Git index and
 HEAD unchanged. Obtain project-specific migration permission before running
@@ -694,30 +700,29 @@ or inaccurate.
 
 ## Compatibility
 
-### Candidate for Superpowers 7.1.0
+### BIC 0.3.0 with Superpowers 7.1.0
 
-The candidate keeps schema 2, the existing CLI and the writer version
+BIC 0.3.0 keeps schema 2, the existing CLI and the writer version
 convention. Schema 2 projects need no migration. Current-only validation
 still checks the selected revision and its dependencies. Use full validation
 to audit the registry.
 
+All 104 automated checks passed, including schema 1 snapshot refusal with
+either pending flag value, explicit migration and the bilingual CLI examples.
 Two isolated Codex tasks explicitly selected the project-local candidate
 and Superpowers 7.1.0. One reported both Skills active, described independent
 review and created no record. The other used a saved decision and a history-only
 constraint without changing the ended record. Separate reader exercises
 simulated design review and short tasks. In a two-task example, both native
 brief commands carried the shared constraints and delivered the assertion to
-the responsible task. These checks cover specific cases. Verify the released plugin and its loading in a fresh task
-after upgrading.
+the responsible task. These checks cover specific cases. Verify the released
+plugin and its loading in a fresh task after upgrading.
 
 ### Earlier releases
 
 The final `0.2.3` instruction revision passed 99 mechanical tests (29 CLI,
-46 schema 2, 9 package and 15 validation-scope tests). These are automated checks,
-not 99 model conversations. Release preparation checks version metadata, public
-package contracts and documentation consistency while reusing the existing
-behavior evidence. Installation and structural Skill loading must be checked
-in a new task after upgrading; local source preparation alone establishes neither.
+46 schema 2, 9 package and 15 validation-scope tests). This count covers
+automated checks only.
 
 Historical validation with Superpowers `6.4.1` included targeted lifecycle and
 native-execution cases and nine synthetic cases in real project environments.

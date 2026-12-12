@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-**稳定版 [BIC 0.2.3](CHANGELOG.md#023---2026-09-23) · [0.3.0 准备中](CHANGELOG.md#unreleased)**
+**稳定版 [BIC 0.3.0](CHANGELOG.md#030---2026-12-12)**
 
-候选版适配 **Superpowers 7.1.0**。短任务也能沿用已确认的限制，项目设计交给独立读者检查，
+BIC 0.3.0 适配 **Superpowers 7.1.0**。短任务也能沿用已确认的限制，项目设计交给独立读者检查，
 旧格式记录在迁移前受到快照写入保护。参阅[更新方法](#更新已有安装)和[兼容性证据](#兼容性)。
 
 Brainstorming Intent Continuity（BIC）是一个与
@@ -101,16 +101,14 @@ codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 
 ### 更新已有安装
 
-下面的命令安装已发布版本。本文介绍的 7.1.0 适配属于 `0.3.0` 候选版。
-稳定版仍为 `0.2.3` 时，刷新市场后得到的仍是 `0.2.3`。
-请先查阅[发布列表](https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/releases)。
-新版本发布后，按相同步骤升级，并在新任务里核对版本。
-
 **正在使用 0.2.3 和 schema 1 的项目**在获准[显式迁移](#显式迁移-schema-1)之前，
 请勿运行 `commit-snapshot`。旧版命令可能更改待提交标记并提交尚未迁移的记录。
 
 已有 schema 2 项目无需迁移；schema 1 写入仍需该项目明确授权迁移。插件更新不会迁移
 记录。完整变化与限制见 [CHANGELOG.md](CHANGELOG.md)。
+
+如果 Codex 尚未配置 `gentlejinqi-bic` 市场，请先按[安装步骤](#安装)操作，
+然后跳到下方的版本检查。
 
 从较早 BIC 版本升级时，先刷新已经配置的 marketplace：
 
@@ -118,22 +116,26 @@ codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 codex plugin marketplace upgrade gentlejinqi-bic
 ```
 
-如果 marketplace 刷新失败，请停止更新并保留当前已安装版本。刷新成功后，从该 snapshot
-重新安装插件：
+如果市场刷新失败，请停止更新并保留当前已安装版本。刷新成功后，先检查已安装版本和启用状态。
+
+```bash
+codex plugin list --marketplace gentlejinqi-bic --json
+```
+
+在结果中找到 `brainstorming-intent-continuity@gentlejinqi-bic`。
+
+- 已安装 `0.3.0` 时跳过重装。若未启用，请在 Codex 中启用后再次检查。
+- 市场中有 BIC 但尚未安装时，请使用[安装步骤](#安装)中的插件添加命令。
+- **只有刷新后仍是旧版时才考虑重装**。请先确认市场来自
+  [GentleJinqi/Brainstorming-Intent-Continuity](https://github.com/GentleJinqi/Brainstorming-Intent-Continuity)，
+  并且提供 `0.3.0`，再执行下面的命令。无法确认来源或版本时，保留现有安装。
 
 ```bash
 codex plugin remove brainstorming-intent-continuity@gentlejinqi-bic
 codex plugin add brainstorming-intent-continuity@gentlejinqi-bic
 ```
 
-检查已安装版本：
-
-```bash
-codex plugin list --marketplace gentlejinqi-bic --json
-```
-
-确认 `brainstorming-intent-continuity@gentlejinqi-bic` 已安装、已启用且版本符合目标发布版（当前为 `0.2.3`）。
-若显示其他版本，则尚未验证更新成功。
+安装或重装后，再执行上方的版本检查，确认已安装并启用 BIC `0.3.0` 后再使用。
 
 更新后请新建一个 Codex 任务。要使用 BIC，请按下节说明
 [显式调用两个 Skill](#开始一次启用连续性的-brainstorming) 并核对配对状态。仅新建任务不会启用 BIC。
@@ -187,7 +189,7 @@ Task history 与 BIC 默认值之上的 handoff ownership；BIC 不得覆盖该�
 ## 整体工作方式
 
 [Superpowers 7.1.0](https://github.com/obra/superpowers/blob/v7.1.0/skills/brainstorming/SKILL.md)
-决定任务需要多少设计与计划工作。使用 BIC 候选版时，**主控在第一次依赖某项约定进行提问、
+决定任务需要多少设计与计划工作。启用 BIC 时，**主控在第一次依赖某项约定进行提问、
 判断或操作之前**就要考虑其原文，直接完成的短任务也一样。按约定使用当前正文与历史，
 或指定的保存版，并纳入适用订正。上下文中已有的同版原文可以复用。没有关联就不猜测相似记录。
 
@@ -494,8 +496,8 @@ closed，controller 必须重新读取当前权威；它不会静默覆盖更新
 
 ### 显式迁移 schema 1
 
-两个版本均可读取和验证 schema 1。对于合法 schema 1，无论待提交标记为何值，
-`0.3.0` 候选版的 `commit-snapshot` 都会返回 `migration_required`（退出码 2），
+BIC 0.2.3 和 0.3.0 均可读取和验证 schema 1。对于合法 schema 1，无论待提交标记为何值，
+BIC `0.3.0` 的 `commit-snapshot` 都会返回 `migration_required`（退出码 2），
 记录、Git 索引和 HEAD 保持不变。请先取得该项目的迁移授权，再使用前文的脚本和项目变量运行以下命令。
 
 ```bash
@@ -562,11 +564,12 @@ Markdown 权威。
 
 ## 兼容性
 
-### 面向 Superpowers 7.1.0 的候选版
+### BIC 0.3.0 与 Superpowers 7.1.0
 
-候选版保留 schema 2、既有命令和写入程序的版本约定。schema 2 项目无需迁移。
+BIC 0.3.0 保留 schema 2、既有命令和写入程序的版本约定。schema 2 项目无需迁移。
 仅验证当前版时仍检查指定修订及其依赖，审计全部记录时使用完整验证。
 
+104 项自动化检查全部通过，覆盖 schema 1 两种待提交状态下的快照拒绝、显式迁移和双语命令示例。
 两次隔离的 Codex 任务都显式选择了项目内候选和 Superpowers 7.1.0。
 一次报告两项技能均已启用，说明了独立检查的分工，没有创建记录。另一次使用了保存版决定
 和仅写在历史中的限制，已结束的记录保持不变。另用独立读者模拟设计审阅和短任务。
@@ -576,9 +579,7 @@ Markdown 权威。
 ### 历史版本
 
 `0.2.3` 最终指令修订已通过 99 项机械测试（29 项 CLI、46 项 schema 2、9 项包检查和
-15 项验证范围测试）。这些是自动化检查，不是 99 场模型对话。发布准备检查版本元数据、
-公开包契约与文档一致性，并复用已有行为证据。安装及结构化 Skill 加载需在更新后的新
-任务中验收，本地源码准备本身不证明这两项已经完成。
+15 项验证范围测试）。该数字只统计自动化检查。
 
 此前针对 Superpowers `6.4.1` 的历史验证包括生命周期、原生执行案例，以及九个实际 Project
 环境中的合成案例。较早候选的 probe 批准失败、最终指令修订的针对性复验及观察限制

@@ -5,23 +5,32 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
 ### English
 
-- Prepare BIC 0.3.0 for Superpowers 7.1.0. Apply agreed input before the first
+- Align BIC with Superpowers 7.1.0. Apply agreed input before the first
   dependent action, including direct tasks. Preserve the scope of each approval.
   Let project readers check the design alone, then use existing decisions to
   fill gaps. Carry shared constraints and task assertions into native briefs.
-- Fix an independent schema 1 write defect. `commit-snapshot` now returns
-  `migration_required` before changes to records, the Git index or HEAD.
-  Existing schema 2 projects need no migration.
+- Protect valid schema 1 registries. With either pending flag value,
+  `commit-snapshot` now returns `migration_required` (exit 2) before changing
+  records, the Git index or HEAD. Schema 1 writes require explicit migration
+  with project permission. Schema 2 projects need no migration.
+- All 104 automated checks passed. Two isolated Codex tasks used the
+  project-local candidate. Verify plugin loading in a fresh task after
+  [upgrading](README.md#upgrade-an-existing-installation).
 
 ### 简体中文
 
-- BIC 0.3.0 候选版适配 Superpowers 7.1.0。首次依赖前使用已约定输入，覆盖直接完成的任务，
+- BIC 适配 Superpowers 7.1.0。首次依赖前使用已约定输入，覆盖直接完成的任务，
   保留各项批准的范围。独立读者先检查设计正文，主控再用已有决定补漏。共享限制和任务断言
   进入原生简报。
-- 另修复既有 schema 1 写入缺陷。`commit-snapshot` 会在改动记录、Git 索引或 HEAD 前
-  返回 `migration_required`。已有 schema 2 项目无需迁移。
+- 保护合法的 schema 1 记录。无论待提交标记为何值，`commit-snapshot` 都会在改动记录、
+  Git 索引或 HEAD 前返回 `migration_required`（退出码 2）。写入前须取得项目授权并显式迁移。
+  已有 schema 2 项目无需迁移。
+- 104 项自动化检查全部通过。两次隔离的 Codex 任务使用了项目内候选。
+  [更新插件](README.zh-CN.md#更新已有安装)后，请在新任务中验证插件加载情况。
 
 ## [0.2.3] - 2026-09-23
 
@@ -340,7 +349,8 @@ in `0.2.2`; the dated validation below describes that earlier preparation only.
   review.
 - A GitHub repository marketplace package and 19 deterministic writer tests.
 
-[Unreleased]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.3...v0.3.0
 [0.2.3]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/compare/v0.2.0...v0.2.2
 [0.2.1]: https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/commit/0fb64f012a6af6298d11b1d9196c6ecf5364fefe

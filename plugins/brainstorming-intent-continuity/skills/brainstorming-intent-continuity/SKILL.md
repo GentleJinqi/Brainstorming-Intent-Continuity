@@ -67,6 +67,11 @@ initial armed/not-armed receipt or a successful update receipt satisfies this;
 merge receipts instead of repeating them in each progress message. Continued
 use in the same discussion does not require another Skill invocation.
 
+Keep a native standalone message such as a visual invitation on its own.
+Give the receipt separately in that turn. If the interface only allows one
+message, preserve the invitation and combine the deferred and current states
+in the next permitted reply. Never create a turn just for a receipt.
+
 With no record change, say `BIC is in use — no record update this turn.` Before
 the first semantic event, make clear that no project record exists. After a
 pause, cancellation, or ending, name that actual state; downstream use may say
@@ -93,6 +98,12 @@ material open question created or resolved. The first event creates state
 lazily; later events update it. Never write because compaction may happen, an
 agent was dispatched, a method changed, or a Skill was invoked.
 
+Distinguish the user's decisions from the controller's interpretation,
+defaults, playback, and a reviewer's questions. None of those alone is an
+approval. Keep a genuinely material unknown open until resolved. For visual
+feedback, use the user's words as primary evidence. A click alone grants
+no approval.
+
 ## Maintain one deliverable round
 
 One ID identifies one agreed Brainstorming result that can be delivered and
@@ -102,12 +113,13 @@ writer handoff. Use a new ID for an independent result; it does not imply that
 the earlier round completed, was cancelled, or ended. Resolve identity from the
 agreed result; ask once only if ambiguity materially changes outcome or ownership.
 
-When the whole agreed result reaches its applicable review point, explicitly
-ask. Missing ending confirmation keeps the round open; it does not by itself
-prohibit asking at that review point. Record that absence as a state, not as an
-invented prohibition in BIC or native materials. Preserve any actual user
-deferral, pause, or stop. A required written spec is part of that result; local
-agreement or an intermediate artifact is insufficient:
+When the whole agreed result reaches its applicable review point and questions
+are allowed, explicitly ask. Missing ending confirmation keeps the round open
+but does not itself prohibit asking. Honor an actual deferral, pause or stop.
+If the user opts out of questions, continue authorized work without asking
+to end while that instruction holds. Opting out neither ends nor cancels a
+round. A required written design is part of the result. Local agreement or
+an intermediate artifact is insufficient.
 
 > Have the questions agreed for this round been sufficiently answered? Do you
 > confirm that these results can be delivered and this Brainstorming/BIC round ended?
@@ -221,6 +233,14 @@ work and pass the same boundary to any authorized delegate. Direct tool
 temporary output there without global configuration changes. Resolved paths
 must remain inside the project; aliases do not permit outside writes.
 
+For a visual companion the user accepted, pass the consuming project root
+as `--project-dir`. Before a cleanup that could remove a worktree used by
+BIC, account for unique records, saved inputs, bindings and still-needed
+drafts even when Git ignores them. If their disposition is unresolved,
+keep the worktree. Cleanup alone grants no permission to move, commit or
+delete them. Keep private paths, records and session IDs out of public
+reports, including deferred items copied into pull requests.
+
 Resolve the runtime-supplied path to this `SKILL.md` once before calling the
 writer; never assume the target project contains companion source:
 
@@ -333,55 +353,74 @@ the pointer requests current effective content or a particular saved version,
 and what material the recipient needs to read. This applies when an independent
 discussion ends before a later native spec is written.
 
-## Supply the same native design with real BIC input
+## Use agreed input before the first dependent action
 
-Use BIC where the current question calls for accepted constraints, reasons, or
-rejected directions; arming does not start another exploration. Reuse the native
-shared understanding and approvals already established for the current scope;
-BIC input does not approve a newly proposed artifact or waive the selected native
-path's remaining prerequisites. When the native workflow forms its selected
-design artifact (a probe, in-chat design, or written spec) and a BIC result is
-associated, including an ended one, acquire
-and actually consider its current/history or saved-version content before
-forming the relevant content. Exact content already acquired in the current
-context need not be read again. Read ordinary two-file records
-normally; for long records use the effective-topic
-entry and concrete history questions described above. Do not skip the agreed
-BIC input because the visible conversation seems sufficient.
+The root considers the associated current/history or exact saved input and
+applicable corrections **before** the first judgment, question, proposed edit
+or action that depends on it. This includes ended inputs and direct work
+without a design document. Reuse exact content already in context. Otherwise
+read the ordinary pair or use the long-record navigation above. Do not skip
+agreed input just because chat seems sufficient. Without an association,
+do not search for a plausible record. Arming starts no second exploration.
 
-The selected native artifact combines current conversation, project facts,
-applicable requirements, native design analysis, and the actual BIC supplement.
-Carry each accepted constraint with its agreed scope, evidence standard,
-approximations and limits.
-A stronger guarantee or a merely possible concern is not a new completion
-condition; reopening an accepted choice needs a concrete conflict, defect, or
-changed requirement. Rejected and withdrawn directions retain historical
-status. Put relevant requirements, concrete conditions, boundaries,
-necessary reasons, and observable results naturally in that artifact,
-with exact source references where useful. A final link alone does not express
-a requirement, and BIC headings do not dictate its structure.
+Follow the active native path under user, project and runtime authority.
+Reuse only approvals already established for this scope. BIC adds no stages,
+documents or approvals and waives no prerequisites. Keep existing briefs
+and protocols authoritative. Tasks without BIC continue normally.
 
-When the native review passes materials to another reader, include the exact
-BIC pointer and reading instruction in that existing handoff. Repair actual
-omissions or distortions in the same native artifact. Do not create a parallel
-BIC spec, BIC review report, or second approval flow. Do not modify native Skill
-files.
-Supply BIC input to the existing native workflow; its methods and approvals
-remain subject to current user, project, and runtime authority. BIC adds no
-native stages or approval gates and does not require an already authorized step to be
-approved again. Native plans, delegation, and applicable review carry forward
-the accepted meaning through the same spec and relevant input. Matching task
-names, present features, or test counts alone do not establish fidelity to its
-conditions. Use BIC to resolve actual omissions without mandatory full-record
-rereads, exhaustive mappings, or an extra BIC reviewer. Native paths that need
-no spec or plan gain none from BIC; existing briefs, protocols, and explicit
-user paths keep their own authority. Tasks without BIC continue normally.
+- A user who explicitly asked to brainstorm gets to answer consequential
+  open choices. Selecting an approach does not approve an unseen design.
+- Clear tasks and standalone one-file tools with obvious defaults can
+  proceed where the native path allows. File count alone decides nothing.
+  For a whole edit shown for approval, wait for the user's yes, then apply
+  only that edit without adding a spec or plan. Reassess any expansion.
+- Where the native first reply presented the complete short design and
+  the user approved it, write it as approved and proceed to planning.
+  Otherwise obtain the required design approval. Short designs skip the
+  builder check. Preserve native plan review and execution-method choice.
+- Permission for a throwaway spike covers only the experiment. Keeping its
+  output is a new request. Skipping questions grants no additional authority.
 
-Update the BIC record before dependent work when authorized user meaning
-changes. Implementation details remain controller rulings. When fidelity
-review is actually called for, assess relevant approved decisions, forbidden
-regressions, and observable proof against implementation evidence; BIC does
-not start that review or authorize successor work on its own.
+## Match review input to the reader's job
+
+**Author.** Combine actual BIC input with the conversation, project facts,
+requirements and design analysis. Put the agreed scope, conditions, reasons,
+evidence standard, approximations, limits and observable outcomes directly
+in the same native design. Links alone cannot convey a requirement. Keep
+withdrawn directions historical. A stronger guarantee or possible concern
+alone does not reopen an accepted decision or add a completion condition.
+
+**Project builder check.** Test whether the design stands alone. Give a
+fresh reader only the design and native check instructions. No BIC pointer,
+answers or prior conversation in the dispatch. Ask them to judge the text
+without following source links. If a fresh reader is unavailable, follow
+native self-check instructions and disclose that limitation.
+
+**Root after the check.** Use the conversation, project and agreed BIC input
+to fill answered gaps in that design. Mark minor calls as yours. Bring only
+unresolved choices that affect the result to the user in the native question
+round, then present the updated design for approval. Repairing an omission
+alone does not change intent. No parallel BIC spec, review or approval.
+
+**Other handoffs.** For authorized readers who actually need original
+grounds, pass the exact pointer, reading scope and corrections in the
+existing handoff. Respect restricted task review and re-review inputs.
+Do not require full rereads or exhaustive mappings. Leave native Skills
+unchanged.
+
+When planning, put shared obligations in the plan header's `Global Constraints`
+and specific values, exceptions and assertions in the owning task. Phase
+introductions, Review Focus and closing notes alone may never reach that
+worker as requirements. The controller runs closing checks before final
+review. A cached brief, ledger or different worktree cannot establish a BIC
+project, revision or writer. Fix actual gaps where they occur. Upgrading
+alone does not invalidate approved plans.
+
+When authorized intent changes, update the record before dependent work.
+Implementation choices remain controller calls. In an applicable fidelity
+review compare approved conditions, forbidden regressions and observable
+proof against implementation evidence. Task names and test counts alone
+cannot establish fidelity. BIC initiates no review or successor work.
 
 ## Recover the exact input or resolve this incident
 
@@ -399,7 +438,9 @@ unknown requires clarification, not selection of a plausible record.
 
 If the exact input is unrecoverable and no decision covers this particular
 missing input, state what is missing and that its impact cannot be fully known;
-ask whether the user accepts proceeding without that input for this incident.
+ask whether the user accepts proceeding without that input for this incident
+when questions are allowed. If questions are forbidden, report the affected
+work as unresolved and do not assume permission to omit the input.
 The user may wait for recovery or explicitly change this incident's input
 agreement. Do not ask again for an already approved incident decision or turn
 it into permission to skip future inputs.

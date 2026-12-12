@@ -104,6 +104,21 @@ class PublicCommandExamplesTestCase(unittest.TestCase):
 
 
 class PublicPackageContractTestCase(unittest.TestCase):
+    def test_explicit_pair_is_preserved(self):
+        manifest = json.loads((PLUGIN_ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+        agent = (SKILL_ROOT / "agents/openai.yaml").read_text(encoding="utf-8")
+        # Both entry points offer the pair. Neither should rely on implicit loading.
+        prompts = re.findall(r"^  default_prompt: (.+)$", agent, re.M)
+        self.assertEqual(len(prompts), 1)
+        self.assertRegex(agent, r"(?m)^policy:\n  allow_implicit_invocation: false$")
+        defaults = manifest["interface"]["defaultPrompt"]
+        self.assertTrue(defaults)
+        for prompt in [*defaults, *prompts]:
+            with self.subTest(prompt=prompt):
+                calls = re.findall(r"\$[\w:-]+", prompt)
+                self.assertIn(QUALIFIED_INVOCATION, calls)
+                self.assertIn("$superpowers:brainstorming", calls)
+
     def test_user_facing_surfaces_use_the_plugin_qualified_skill_name(self):
         relative_paths = (
             "README.md",

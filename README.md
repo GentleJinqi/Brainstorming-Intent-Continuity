@@ -2,11 +2,12 @@
 
 [简体中文](README.zh-CN.md)
 
-**Current version: BIC 0.2.3.** Reviewed with **Superpowers 6.4.2**:
-the incremental source review and bounded synthetic checks identified no required
-BIC product changes. See the [compatibility evidence and limits](#compatibility),
-[release changes](CHANGELOG.md#023---2026-09-23), and
-[upgrade instructions](#upgrade-an-existing-installation).
+**Stable release [BIC 0.2.3](CHANGELOG.md#023---2026-09-23) · [0.3.0 in preparation](CHANGELOG.md#unreleased)**
+
+The candidate targets **Superpowers 7.1.0**. It brings agreed constraints into
+short tasks, keeps project design checks independent and protects older records
+from accidental snapshot writes. See [upgrade instructions](#upgrade-an-existing-installation)
+and [compatibility evidence](#compatibility).
 
 Brainstorming Intent Continuity (BIC) is an explicit companion Codex Skill for
 [Superpowers](https://github.com/obra/superpowers) Brainstorming.
@@ -115,26 +116,15 @@ already belong to your projects.
 
 ### Upgrade an existing installation
 
-If BIC `0.2.3` is already installed, this Superpowers `6.4.2` compatibility
-review requires no BIC update or reinstallation. Users of earlier BIC versions
-can follow the upgrade steps below.
+The commands below install the published version. The 7.1.0 changes described
+here are in the `0.3.0` candidate. Refreshing the marketplace while `0.2.3` is
+current will still give you `0.2.3`. Check the [release list](https://github.com/GentleJinqi/Brainstorming-Intent-Continuity/releases)
+before upgrading. After publication, use the same steps and verify the new
+version in a fresh task.
 
-The original `0.2.3` release, prepared against Superpowers `6.4.1`, clarified
-three parts of BIC's companion role:
-
-- supply agreed intent to the selected native probe, in-chat design, or written
-  spec, without introducing another workflow or requiring a spec for every task;
-- reuse only the Shared Understanding and approvals already established for the
-  current scope; BIC input does not approve a new artifact or waive remaining
-  native prerequisites, including outstanding approvals;
-- keep a round open until explicit ending confirmation, while allowing the
-  ending question when the complete result is reviewable; preserve actual user
-  deferrals and stops, and continue already authorized native work.
-
-This version also includes the earlier README diagram-contract test correction.
-It retains the changes shipped in `0.2.2`, which included the cumulative work
-since stable `0.2.0`. Version `0.2.1` was an unpublished preparation version;
-there is no separate `0.2.1` release to install first.
+**Using schema 1 with 0.2.3?** Avoid `commit-snapshot` until an authorized
+[explicit migration](#explicit-schema-1-migration). The older command can change
+the pending flag and commit an unmigrated registry.
 
 Existing schema 2 projects need no migration. Schema 1 writes still require
 explicit project migration authority; upgrading the plugin does not migrate
@@ -161,8 +151,8 @@ codex plugin list --marketplace gentlejinqi-bic --json
 ```
 
 Confirm that `brainstorming-intent-continuity@gentlejinqi-bic` is installed,
-enabled, and reports version `0.2.3`. If it reports another version, the upgrade
-is not yet verified.
+enabled, and reports the intended published version (currently `0.2.3`).
+A different version leaves the upgrade unverified.
 
 Start a new Codex task after upgrading so the released Skill is loaded into
 the new task context. Updating the plugin does not delete project-owned
@@ -229,25 +219,33 @@ hooks.
 
 ## How the workflow behaves
 
-In [Superpowers 6.4.2](https://github.com/obra/superpowers/blob/v6.4.2/skills/brainstorming/SKILL.md),
-native Brainstorming establishes Shared Understanding of the intended outcome,
-constraints, and success criteria. BIC reuses that understanding and supplies
-relevant agreed intent to the selected native path: the question, probe, and
-recommendation for a spike; the in-chat design for bounded work; or the written
-spec for architectural work. These three paths already existed in 6.3.0.
+[Superpowers 7.1.0](https://github.com/obra/superpowers/blob/v7.1.0/skills/brainstorming/SKILL.md)
+decides how much design and planning a task needs. With the BIC candidate,
+the root controller considers associated intent **before the first question,
+judgment or action that depends on it**, even on a direct path. Use the agreed
+current and history files or the specified saved version, with applicable
+corrections. Reuse the exact text already in context. Without an association,
+do not search for a similar record.
 
-Planning, Native/SDD execution ledgers, and stage approvals remain part of the
-native workflow under the applicable authority. BIC maintains an optional intent
-record alongside it. Paths that need no spec or plan do not acquire one from BIC.
-BIC is not a separate service or an automatic semantic-event detector.
+| What the user sees or authorizes | What follows |
+| --- | --- |
+| A clear task or a standalone one-file tool with obvious defaults | Proceed directly where allowed. Explain defaults. A significant choice still needs attention. |
+| An explicit request to brainstorm with important questions open | Leave those choices to the user. Selecting a direction alone leaves the design open. |
+| The actual edit shown in full and approved | Apply that edit without an extra spec or plan. Reassess any expansion. |
+| A complete short design in the first reply, approved as shown | Write it as approved and go to planning. Skip the project builder check. |
+| A throwaway experiment | Permission covers the experiment. Keeping the output requires a new request. |
+| A request to skip questions | Continue authorized work within the existing scope. Leave an open round open. |
+
+Planning, execution logs and approvals stay in the native workflow. BIC
+supplies agreed input and records material changes alongside it.
 
 ```mermaid
 flowchart TD
     subgraph Native["Native workflow"]
-        A["Superpowers Brainstorming<br/>Explore and design"]
-        B["Same native SPEC<br/>Design and review"]
+        A["Superpowers Brainstorming<br/>Clarify choices or act directly"]
+        B["Same native SPEC<br/>Short design or project design"]
         C["Planning and execution<br/>as applicable and authorized"]
-        D["Continue or deliver<br/>without adding a SPEC"]
+        D["Deliver the authorized change<br/>without adding a SPEC"]
         A -->|"When a SPEC is needed"| B
         B --> C
         A -->|"No SPEC needed"| D
@@ -257,7 +255,7 @@ flowchart TD
         R["current.md · effective intent<br/>history.md · reasons and revisions,<br/>including rejected directions<br/>Agreed saved input<br/>(when applicable)"]
     end
 
-    R -.->|"Consider relevant<br/>intent and reasons"| A
+    R -.->|"Consider agreed input<br/>before first use"| A
     R -.->|"Consider agreed input<br/>in the same design"| B
     A -.->|"Material intent changes:<br/>root updates current/history"| R
 ```
@@ -286,8 +284,11 @@ authority when it is already clear. It asks once only when the meaning is
 materially ambiguous. The deterministic helper script validates and writes the
 supplied record; it never interprets or summarizes the conversation itself.
 
-Possible future compaction, agent dispatch, method changes, or Skill invocation
-are not semantic events by themselves.
+Distinguish user decisions from defaults, the controller's interpretations
+and a reader's questions. Preserve meaningful unknowns. A user correction
+replaces the superseded direction in current intent. Keep its rationale in
+history when useful. Invoking a Skill, switching methods, dispatching an
+agent or anticipating compaction alone changes no intent.
 
 Every user-facing turn that actually uses BIC includes one short, truthful status,
 normally at the end. The first armed/not-armed receipt or an update receipt counts;
@@ -295,6 +296,12 @@ progress messages do not each need another status. A continuing turn with no
 record change can say: `BIC active — no record update this turn.` Paused, ended,
 reference-only, partial, or uncertain use must report that actual state instead
 of claiming active recording. Reading an ended record does not rearm it.
+
+Keep a standalone visual invitation separate. Give the status separately
+in that turn or, if only one message is possible, combine it with the current
+state in the next allowed reply. Use the user's written feedback. A click
+alone grants no approval. For an accepted visual companion, pass the consuming
+project root as `--project-dir`.
 
 After a successful update, merge the status with the returned record/revision,
 a one-sentence semantic delta, and the actual validation and `commit_pending`
@@ -311,8 +318,8 @@ Codex task, topic word, or file length. Refinements of the same result keep its
 ID across tasks when writer ownership is handed off. An independent result gets
 its own ID after a qualifying semantic event; this does not end the earlier round.
 
-When the whole agreed result reaches its applicable reviewable endpoint, the
-root explicitly asks whether its agreed questions are sufficiently answered and
+When the whole agreed result reaches its review point and questions are
+allowed, the root explicitly asks whether its agreed questions are sufficiently answered and
 whether the result may be delivered and the round ended, then obtains the user's
 affirmative answer. A message, revision, local approval, or intermediate artifact
 does not by itself establish that endpoint. If a spec is part of the agreed result, finish that work
@@ -323,7 +330,8 @@ explicit ending confirmation.
 Missing ending confirmation keeps the round open; it does not by itself prohibit
 asking at that review point. Record the absence as a state, not an invented
 prohibition in BIC or native materials. Preserve actual user deferrals, pauses,
-and stops.
+and stops. While a request to skip questions holds, defer the ending question.
+The request itself leaves the round's state unchanged.
 
 An `end` update records that confirmation as a new revision and saves its original
 version in the same publication. Ending grants no successor authority. An open
@@ -472,43 +480,38 @@ update or reapprove a spec.
 
 ## Supplement the same native design
 
-Reuse native Shared Understanding and approvals already established for the
-current scope. BIC input does not approve a newly proposed artifact or waive
-the selected native path's remaining prerequisites, including outstanding native
-approvals.
-Before forming relevant content in the selected native design artifact—a probe,
-in-chat design, or written spec—obtain and actually consider the agreed BIC input.
-This includes the corresponding current/history of an armed, associated round
-or an agreed saved input from an ended round. The exact version already obtained
-in context can be reused. The native artifact still draws on conversation,
-project facts, applicable requirements, native exploration and tradeoffs, and
-the BIC supplement. Effective user constraints keep their authority; rejected
-directions stay history. Initial arming does not start a second exploration.
+**Write for someone who was absent.** Combine the conversation, project
+facts and agreed BIC input. Write the requirements, tradeoffs, limits and
+observable results in the design itself. Keep rejected directions historical.
+A later revision that only records ending leaves the design valid. A changed
+requirement calls for repair and verification of the affected work.
 
-If an independent discussion ends before a later spec, pass its actual saved
-version and necessary reading instruction through the existing handoff. Reading
-that input does not reopen the discussion. A new revision that records only
-ending facts does not invalidate a semantically unchanged spec; a substantive
-requirement change calls for repair and verification of the affected scope.
+**Project builder check.** Give a fresh reader only the design and native
+check instructions. Withhold BIC pointers, discussion and answers. Ask them
+to judge the text without following links. If no fresh reader is available,
+use the native self-check and disclose the limitation.
 
-Express relevant requirements naturally in the native artifact, with exact references
-where useful. Include the BIC pointer and reading instruction in the existing
-native review handoff, and repair omissions in that same artifact. A link alone
-does not express a requirement. BIC creates no second spec, required BIC headings,
-extra review report, or second approval flow. Superpowers Skill files remain
-unchanged. BIC supplies input to the existing native workflow; its methods and
-approvals remain subject to current user, project and runtime authority. BIC
-adds no native stages or approval gates and does not require an already authorized
-step to be approved again; its own explicit round-ending confirmation remains.
-When applicable, native writing-plans consumes the same spec. Carry the
-accepted conditions, boundaries, necessary rationale, and observable outcomes
-into the applicable plan, delegation, and execution review; matching task names,
-feature presence, or test counts alone do not establish fidelity. Use the BIC
-supplement to resolve actual omissions without requiring every downstream reader
-to reread the full record, maintain a complete mapping, or add a BIC reviewer.
-Unaccepted ideas and rejected directions do not become implementation scope.
-Ordinary tasks without BIC continue normally, and paths that need no spec or plan
-gain none; an existing research brief or protocol keeps its native role.
+For example, “importing the same file again changes nothing” still leaves a
+question. What if two rows in one file disagree? The root checks the original
+decision and adds the answer directly to the design. In this example, reject
+the whole file and report both line numbers because row order is unreliable.
+That repair alone needs no new intent revision or repeat question. Identify
+minor decisions the controller made. Group genuinely open choices that affect
+the result into the native question round, then present the design for approval.
+
+**Handoff and execution.** Give an authorized recipient who needs the original
+grounds the exact pointer, reading scope and relevant corrections. Respect
+restricted review and re-review inputs. Existing briefs and protocols keep
+their authority. Planning uses the same approved design. Put shared obligations
+in the plan header's `Global Constraints` and concrete values, exceptions and
+assertions in the task that needs them. A phase introduction or `Review Focus`
+alone cannot assign work. The controller runs closing checks before final
+review. Compare the accepted conditions with observable behavior. Correct
+specific gaps without invalidating approved plans merely because of an upgrade.
+
+A cached brief or execution log cannot substitute for the original or transfer
+writer ownership. Changing worktrees preserves the required project, record ID
+and revision.
 
 If an agreed input is unavailable, name the exact missing project/record/revision
 or file and recover it from its explicit original source or known exact copies.
@@ -516,9 +519,9 @@ An exact version already present in context suffices; a later revision, summary,
 or reconstruction does not. Do not guess another association or repeat exhausted
 searches without a new lead. Carry registered later corrections with old content.
 If recovery fails and no decision covers this incident, explain the omission and
-its unknown impact, then ask whether the user accepts proceeding without this
-particular input. Continue independent work while awaiting that answer, keep the
-dependent obligation open, and do not claim the agreed supplement was used.
+its unknown impact. When questions are allowed, ask once whether the user
+accepts proceeding without that input. Otherwise report the dependent work
+as unresolved. Continue independent work. Never claim the missing input was used.
 An accepted omission applies only to that incident; visible conversation alone
 does not establish that unread material is dispensable.
 
@@ -602,9 +605,11 @@ being migrated silently.
 
 ### Explicit schema 1 migration
 
-The writer bundled with `0.2.3` reads and validates schema 1 without changing it. Before
-writing that project's old records, obtain project migration authority and run
-this command using the same runtime helper/project setup above:
+Both versions can read and validate schema 1. The `0.3.0` candidate also
+rejects `commit-snapshot` on a valid schema 1 registry with `migration_required`
+(exit 2), regardless of the pending flag. It leaves the records, Git index and
+HEAD unchanged. Obtain project-specific migration permission before running
+the following with the helper and project variables above.
 
 ```bash
 python3 "${BIC_SKILL_DIR}/scripts/bic.py" migrate --project "$BIC_PROJECT" --expected-schema 1
@@ -642,6 +647,12 @@ BIC reports the state of BIC-owned paths only. It never claims that the entire
 worktree is clean.
 
 ## Privacy and project ownership
+
+Before removing a worktree, check for unique records, saved versions,
+session bindings and drafts still needed there, including ignored files.
+Keep the worktree until their disposition is clear. Cleanup grants no
+authority to move, commit or delete them. Omit private paths, record text
+and session identifiers from public reports and review notes.
 
 BIC stores the selected design meaning in the project that uses it. Those
 records may contain information about that project and may later be committed
@@ -681,13 +692,23 @@ or inaccurate.
 
 ## Compatibility
 
-Version `0.2.3` preserves the schema 2 storage and explicit discussion rounds
-from `0.2.0`; existing schema 2 projects need no migration. Existing full
-validation, its JSON receipt and complete-registry snapshot checks are
-unchanged. Current-only validation requires an exact record ID and expected
-revision; it checks manifest metadata and the selected current dependencies,
-including correction parts, without auditing unrelated record bodies or old
-saved views.
+### Candidate for Superpowers 7.1.0
+
+The candidate keeps schema 2, the existing CLI and the writer version
+convention. Schema 2 projects need no migration. Current-only validation
+still checks the selected revision and its dependencies. Use full validation
+to audit the registry.
+
+Two isolated Codex tasks explicitly selected the project-local candidate
+and Superpowers 7.1.0. One reported both Skills active, described independent
+review and created no record. The other used a saved decision and a history-only
+constraint without changing the ended record. Separate reader exercises
+simulated design review and short tasks. In a two-task example, both native
+brief commands carried the shared constraints and delivered the assertion to
+the responsible task. These checks cover specific cases. Verify the released plugin and its loading in a fresh task
+after upgrading.
+
+### Earlier releases
 
 The final `0.2.3` instruction revision passed 99 mechanical tests (29 CLI,
 46 schema 2, 9 package and 15 validation-scope tests). These are automated checks,

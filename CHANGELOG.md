@@ -5,6 +5,24 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### English
+
+- Prepare BIC 0.3.0 for Superpowers 7.1.0. Apply agreed input before the first
+  dependent action, including direct tasks. Preserve the scope of each approval.
+  Let project readers check the design alone, then use existing decisions to
+  fill gaps. Carry shared constraints and task assertions into native briefs.
+- Fix an independent schema 1 write defect. `commit-snapshot` now returns
+  `migration_required` before changes to records, the Git index or HEAD.
+  Existing schema 2 projects need no migration.
+
+### 简体中文
+
+- BIC 0.3.0 候选版适配 Superpowers 7.1.0。首次依赖前使用已约定输入，覆盖直接完成的任务，
+  保留各项批准的范围。独立读者先检查设计正文，主控再用已有决定补漏。共享限制和任务断言
+  进入原生简报。
+- 另修复既有 schema 1 写入缺陷。`commit-snapshot` 会在改动记录、Git 索引或 HEAD 前
+  返回 `migration_required`。已有 schema 2 项目无需迁移。
+
 ## [0.2.3] - 2026-09-23
 
 ### English

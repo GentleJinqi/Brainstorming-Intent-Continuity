@@ -211,6 +211,37 @@ class PublicPackageContractTestCase(unittest.TestCase):
                     text,
                 )
 
+    def test_superpowers_710_documentation(self):
+        changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        unreleased = changelog.split("## [Unreleased]", 1)[1].split("\n## [", 1)[0]
+        for language in ("English", "简体中文"):
+            with self.subTest(language=language):
+                section = unreleased.split(f"### {language}", 1)[-1].split("\n### ", 1)[0]
+                self.assertIn(f"### {language}", unreleased)
+                self.assertIn("7.1.0", section)
+                self.assertIn("commit-snapshot", section)
+
+        for filename, upgrade, review, migration in (
+            ("README.md", "Upgrade an existing installation", "Supplement the same native design",
+             "Explicit schema 1 migration"),
+            ("README.zh-CN.md", "更新已有安装", "补充同一份原生设计", "显式迁移 schema 1"),
+        ):
+            with self.subTest(path=filename):
+                doc = (REPOSITORY_ROOT / filename).read_text(encoding="utf-8")
+                intro = doc.split("\n## ", 1)[0]
+                for text in ("0.2.3", "0.3.0", "Superpowers 7.1.0", "(CHANGELOG.md#unreleased)"):
+                    self.assertIn(text, intro)
+                self.assertIn(f"(#{upgrade.lower().replace(' ', '-')})", intro)
+                upgrade_text = doc.split(f"### {upgrade}\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn("0.3.0", upgrade_text)
+                review_text = doc.split(f"## {review}\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn("builder check", review_text.lower())
+                self.assertIn("Global Constraints", review_text)
+                migration_text = doc.split(f"### {migration}\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn("commit-snapshot", migration_text)
+                self.assertIn("migration_required", migration_text)
+                self.assertIn("/superpowers/blob/v7.1.0/skills/brainstorming/SKILL.md", doc)
+
     def test_workflow_diagrams_keep_bic_beside_native_flow(self):
         def by_label(pattern, labelled_values):
             matches = [value for label, value in labelled_values

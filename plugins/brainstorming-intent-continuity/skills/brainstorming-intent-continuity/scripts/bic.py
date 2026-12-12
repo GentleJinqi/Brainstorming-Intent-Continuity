@@ -1219,6 +1219,7 @@ def command_commit_snapshot(arguments):
         manifest = load_manifest(project)
         if manifest is None:
             raise BicError("not_enrolled", "project has no BIC manifest")
+        require_schema_v2(manifest)
         record_ids = sorted(manifest["records"])
         for record_id in record_ids:
             validate_record(project, manifest, record_id)

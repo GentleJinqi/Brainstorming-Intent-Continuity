@@ -778,6 +778,54 @@ class SnapshotDependencyTests(BicV2Case):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def prepare_legacy_snapshot(self, pending):
+        from bic_v2_support import write_v1
+        self.git('commit', '-q', '--allow-empty', '-m', 'baseline')
+        (self.project / 'other.txt').write_text('unrelated staged work\n')
+        self.git('add', '--', 'other.txt')
+        write_v1(self.project, revision=3, pending=pending)
+
+    def assert_legacy_snapshot_refused(self, pending):
+        self.prepare_legacy_snapshot(pending)
+        registry = self.project / '.brainstorming-intent'
+
+        def capture_state():
+            files = {p.relative_to(registry): (p.read_bytes(), p.stat().st_mtime_ns)
+                     for p in registry.rglob('*') if p.is_file()}
+            return files, self.git('ls-files', '--stage'), self.git('rev-parse', 'HEAD')
+
+        before = capture_state()
+        error = self.rpc('commit-snapshot', '--project', self.project, '--message', 'fixture',
+                         error='migration_required')
+        self.assertIn('migrate --expected-schema 1', error['error'])
+        self.assertEqual(capture_state(), before)
+
+    def test_snapshot_requires_migration_when_pending(self):
+        self.assert_legacy_snapshot_refused(pending=True)
+
+    def test_snapshot_requires_migration_when_clean(self):
+        self.assert_legacy_snapshot_refused(pending=False)
+
+    def test_snapshot_after_explicit_migration_preserves_legacy_input_and_staged_work(self):
+        from pathlib import Path
+        self.prepare_legacy_snapshot(pending=True)
+        before = self.read()
+        staged = self.git('ls-files', '--stage', '--', 'other.txt')
+        self.rpc('migrate', '--project', self.project, '--expected-schema', 1)
+        result = self.rpc('commit-snapshot', '--project', self.project, '--message', 'migrated')
+        self.assertEqual(result['state'], 'committed')
+        self.assertTrue(result['bic_paths_clean'])
+        self.assertEqual(self.git('ls-files', '--stage', '--', 'other.txt'), staged)
+        self.assertEqual(self.git('diff', '--cached', '--name-only').splitlines(), ['other.txt'])
+        after = self.read()
+        self.assertEqual(after['revision'], 3)
+        self.assertEqual(after['round'], {'state': 'unknown'})
+        tracked = {'.brainstorming-intent/manifest.json'}
+        for kind in ('current', 'history'):
+            self.assertEqual(after[kind]['text'], before[kind]['text'])
+            tracked.add(str(Path(after[kind]['path']).relative_to(self.project)))
+        self.assertEqual(set(self.git('ls-tree', '-r', '--name-only', 'HEAD').splitlines()), tracked)
+
     def test_snapshot_clone_recovers_saved_topics_original_event_and_later_correction(self):
         from pathlib import Path
         topic = self.part('T1', 'Original effective topic.\n')

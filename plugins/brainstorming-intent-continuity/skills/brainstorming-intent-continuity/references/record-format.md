@@ -305,7 +305,12 @@ sessions `unbound_session`, and mismatched record/project/path registration
 `stale_binding`. Explicit `--plugin-data` returns `binding_migration_required`
 with migration instructions and never changes the old external file.
 
-Invoking `commit-snapshot` authorizes one complete registry Git snapshot: the
+Snapshots require schema 2. On schema 1, `commit-snapshot` returns
+`migration_required` (exit 2) before changing any files, index entries, or
+HEAD, even if nothing is pending. Reading and validation remain available.
+Use `migrate --expected-schema 1` only with explicit migration authority.
+
+With authorization for a complete registry snapshot, `commit-snapshot` includes the
 manifest, every active view, every saved version descriptor and its exact
 registered dependencies, and correction material. It excludes inactive working
 copies, temporary files, and session runtime state. It includes precise retired

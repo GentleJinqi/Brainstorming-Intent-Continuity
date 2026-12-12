@@ -135,7 +135,8 @@ codex plugin list --marketplace gentlejinqi-bic --json
 确认 `brainstorming-intent-continuity@gentlejinqi-bic` 已安装、已启用且版本符合目标发布版（当前为 `0.2.3`）。
 若显示其他版本，则尚未验证更新成功。
 
-更新后请新建一个 Codex 任务，使已发布的 Skill 加载到新任务上下文。
+更新后请新建一个 Codex 任务。要使用 BIC，请按下节说明
+[显式调用两个 Skill](#开始一次启用连续性的-brainstorming) 并核对配对状态。仅新建任务不会启用 BIC。
 更新插件不会删除项目自有的 `.brainstorming-intent/` 记录。
 
 ## 开始一次启用连续性的 Brainstorming

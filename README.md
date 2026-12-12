@@ -154,8 +154,10 @@ Confirm that `brainstorming-intent-continuity@gentlejinqi-bic` is installed,
 enabled, and reports the intended published version (currently `0.2.3`).
 A different version leaves the upgrade unverified.
 
-Start a new Codex task after upgrading so the released Skill is loaded into
-the new task context. Updating the plugin does not delete project-owned
+Start a new Codex task after upgrading. To use BIC,
+[explicitly invoke both Skills](#start-a-continuity-enabled-brainstorming-task)
+and check the pairing status. Opening a task alone leaves BIC inactive.
+Updating the plugin does not delete project-owned
 `.brainstorming-intent/` records.
 
 ## Start a continuity-enabled Brainstorming task

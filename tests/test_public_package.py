@@ -234,6 +234,9 @@ class PublicPackageContractTestCase(unittest.TestCase):
                 self.assertIn(f"(#{upgrade.lower().replace(' ', '-')})", intro)
                 upgrade_text = doc.split(f"### {upgrade}\n", 1)[1].split("\n## ", 1)[0]
                 self.assertIn("0.3.0", upgrade_text)
+                # Readers following only the upgrade steps must reach explicit activation.
+                self.assertRegex(upgrade_text, r"(?i)explicitly invoke both Skills|显式调用两个 Skill")
+                self.assertRegex(upgrade_text, r"(?i)pairing status|配对状态")
                 review_text = doc.split(f"## {review}\n", 1)[1].split("\n## ", 1)[0]
                 self.assertIn("builder check", review_text.lower())
                 self.assertIn("Global Constraints", review_text)
